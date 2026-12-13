@@ -2,33 +2,40 @@
 <html lang="en" data-theme="dark">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <title>Omnexa AI</title>
-    <meta name="description" content="All-in-one AI workspace combining specialized tools for writing, coding, career, finance, education, social media, and business analytics.">
-    
+    <meta name="description" content="Omnexa AI is a unified productivity workspace featuring 13 specialized AI tools for writing, coding, finance, career, education, social media, and analytics.">
+    <meta name="theme-color" content="#0B0914">
+
+    <!-- Open Graph / Social Sharing Metadata -->
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Omnexa AI — Unified 13-Tool AI Productivity Workspace">
+    <meta property="og:description" content="Explore 13 specialized AI workspaces, an interactive ROI calculator, saved projects, and a unified demo assistant.">
+    <meta property="og:url" content="https://omnexaai.vercel.app/">
+
     <!-- Tab Favicon Logo -->
-    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%230B0914'/><rect x='2' y='2' width='28' height='28' rx='6' fill='none' stroke='%23A855F7' stroke-width='1.5' stroke-opacity='0.4'/><text x='16' y='21' font-family='Plus Jakarta Sans, sans-serif' font-weight='800' font-size='13' fill='%23A855F7' text-anchor='middle'>OX</text></svg>">
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%230B0914'/><rect x='2' y='2' width='28' height='28' rx='6' fill='none' stroke='%23A855F7' stroke-width='1.5' stroke-opacity='0.5'/><text x='16' y='21' font-family='Plus Jakarta Sans, sans-serif' font-weight='800' font-size='13' fill='%23A855F7' text-anchor='middle'>OX</text></svg>">
 
     <!-- Google Fonts & Lucide Icons -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;family=JetBrains+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet">
     <script src="https://unpkg.com/lucide@latest"></script>
-    
+
     <style>
         :root {
-            /* Midnight Purple & Neon Violet Glass Theme */
             --bg-main: #0B0914;
-            --bg-sidebar: rgba(17, 13, 33, 0.65);
-            --bg-card: rgba(23, 19, 43, 0.55);
-            --bg-elevated: rgba(35, 29, 64, 0.65);
+            --bg-sidebar: rgba(17, 13, 33, 0.78);
+            --bg-card: rgba(23, 19, 43, 0.62);
+            --bg-elevated: rgba(35, 29, 64, 0.72);
             --text-primary: #F3F4F6;
-            --text-secondary: #A098C2;
-            --text-muted: #6C6393;
-            --border-color: rgba(45, 37, 80, 0.6);
-            --border-hover: rgba(168, 85, 247, 0.6);
+            --text-secondary: #B4ACC8;
+            --text-muted: #7C73A3;
+            --border-color: rgba(168, 85, 247, 0.24);
+            --border-hover: rgba(168, 85, 247, 0.65);
             --accent-primary: #A855F7;
             --accent-secondary: #8B5CF6;
+            --accent-cyan: #22D3EE;
             --accent-glow: rgba(168, 85, 247, 0.25);
             --glass-highlight: rgba(255, 255, 255, 0.12);
             --success: #22C55E;
@@ -39,70 +46,130 @@
             --radius-lg: 18px;
             --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
             --font-mono: 'JetBrains Mono', monospace;
-            --shadow-sm: 0 2px 4px 0 rgba(0, 0, 0, 0.2);
-            --shadow-md: 0 10px 30px -5px rgba(0, 0, 0, 0.5);
-            --shadow-lg: 0 20px 45px -5px rgba(0, 0, 0, 0.6), 0 0 30px var(--accent-glow);
-            --transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+            --shadow-sm: 0 2px 6px rgba(0, 0, 0, 0.25);
+            --shadow-md: 0 12px 30px -6px rgba(0, 0, 0, 0.52);
+            --shadow-lg: 0 20px 45px -8px rgba(0, 0, 0, 0.65), 0 0 28px var(--accent-glow);
+            --transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
         }
 
         [data-theme="light"] {
-            --bg-main: #F5F3FF;
-            --bg-sidebar: rgba(255, 255, 255, 0.75);
-            --bg-card: rgba(255, 255, 255, 0.85);
-            --bg-elevated: rgba(237, 233, 254, 0.9);
-            --text-primary: #0F172A;
-            --text-secondary: #4C1D95;
-            --text-muted: #6D28D9;
-            --border-color: rgba(168, 85, 247, 0.25);
+            --bg-main: #F6F4FF;
+            --bg-sidebar: rgba(255, 255, 255, 0.86);
+            --bg-card: rgba(255, 255, 255, 0.9);
+            --bg-elevated: rgba(237, 233, 254, 0.95);
+            --text-primary: #120E24;
+            --text-secondary: #43386B;
+            --text-muted: #64588F;
+            --border-color: rgba(124, 58, 237, 0.22);
             --border-hover: rgba(124, 58, 237, 0.6);
             --accent-primary: #7C3AED;
             --accent-secondary: #6D28D9;
-            --accent-glow: rgba(124, 58, 237, 0.15);
-            --glass-highlight: rgba(255, 255, 255, 0.6);
-            --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
-            --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.08);
+            --accent-cyan: #0891B2;
+            --accent-glow: rgba(124, 58, 237, 0.14);
+            --glass-highlight: rgba(255, 255, 255, 0.75);
+            --shadow-md: 0 6px 18px rgba(15, 23, 42, 0.06);
+            --shadow-lg: 0 14px 30px rgba(15, 23, 42, 0.1);
         }
 
-        /* Base & Reset */
-        * { margin: 0; padding: 0; box-sizing: border-box; }
-        html { scroll-behavior: smooth; }
+        *, *::before, *::after {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            scroll-padding-top: 84px;
+            overflow-x: clip;
+        }
+
         body {
             font-family: var(--font-sans);
             background-color: var(--bg-main);
             color: var(--text-primary);
-            transition: background-color 0.3s ease, color 0.3s ease;
-            overflow-x: hidden;
-            line-height: 1.5;
+            transition: background-color 0.25s ease, color 0.25s ease;
+            overflow-x: clip;
+            min-height: 100vh;
+            min-height: 100dvh;
+            line-height: 1.55;
             -webkit-font-smoothing: antialiased;
             position: relative;
         }
 
-        /* AMBIENT BLOBS FOR LIQUID GLASS REFRACTION */
+        :focus-visible {
+            outline: 2px solid var(--accent-primary);
+            outline-offset: 2px;
+        }
+
+        .skip-link {
+            position: fixed;
+            top: -120px;
+            left: 16px;
+            z-index: 10000;
+            background: var(--accent-primary);
+            color: #FFF;
+            padding: 0.65rem 1rem;
+            border-radius: var(--radius-sm);
+            font-weight: 700;
+            text-decoration: none;
+            transition: top 0.2s ease;
+        }
+
+        .skip-link:focus {
+            top: 12px;
+        }
+
+        /* Ambient Orbs */
         .ambient-blob {
             position: fixed;
             border-radius: 50%;
-            filter: blur(140px);
+            filter: blur(135px);
             pointer-events: none;
             z-index: 0;
-            opacity: 0.55;
-            animation: floatBlob 20s ease-in-out infinite alternate;
+            opacity: 0.45;
+            animation: floatBlob 22s ease-in-out infinite alternate;
         }
-        .blob-1 { width: 500px; height: 500px; background: rgba(168, 85, 247, 0.25); top: 5%; left: -5%; }
-        .blob-2 { width: 450px; height: 450px; background: rgba(139, 92, 246, 0.2); bottom: 10%; right: -5%; animation-delay: -6s; }
+
+        .blob-1 {
+            width: 460px;
+            height: 460px;
+            background: rgba(168, 85, 247, 0.24);
+            top: 4%;
+            left: -6%;
+        }
+
+        .blob-2 {
+            width: 420px;
+            height: 420px;
+            background: rgba(34, 211, 238, 0.14);
+            bottom: 8%;
+            right: -6%;
+            animation-delay: -7s;
+        }
 
         @keyframes floatBlob {
-            0% { transform: translate(0, 0) scale(1); }
-            50% { transform: translate(40px, -50px) scale(1.08); }
-            100% { transform: translate(-30px, 40px) scale(0.94); }
+            0% { transform: translate3d(0, 0, 0) scale(1); }
+            50% { transform: translate3d(32px, -36px, 0) scale(1.06); }
+            100% { transform: translate3d(-24px, 28px, 0) scale(0.95); }
         }
 
-        /* Utility Components */
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+                scroll-behavior: auto !important;
+            }
+        }
+
+        /* Buttons & Badges */
         .btn {
             display: inline-flex;
             align-items: center;
             justify-content: center;
-            gap: 0.5rem;
-            padding: 0.625rem 1.25rem;
+            gap: 0.45rem;
+            min-height: 40px;
+            padding: 0.55rem 1.15rem;
             font-size: 0.875rem;
             font-weight: 600;
             border-radius: var(--radius-md);
@@ -113,55 +180,98 @@
             white-space: nowrap;
         }
 
+        .btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            transform: none;
+        }
+
         .btn-primary {
             background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));
             color: #FFFFFF;
-            box-shadow: 0 4px 20px var(--accent-glow);
+            box-shadow: 0 4px 18px var(--accent-glow);
         }
 
-        .btn-primary:hover {
-            opacity: 0.95;
-            transform: translateY(-2px);
-            box-shadow: 0 8px 30px var(--accent-glow);
+        .btn-primary:hover:not(:disabled) {
+            transform: translateY(-1px);
+            box-shadow: 0 8px 26px var(--accent-glow);
         }
 
         .btn-secondary {
             background: var(--bg-elevated);
-            backdrop-filter: blur(12px);
-            -webkit-backdrop-filter: blur(12px);
             color: var(--text-primary);
             border: 1px solid var(--border-color);
         }
 
-        .btn-secondary:hover {
+        .btn-secondary:hover:not(:disabled) {
             border-color: var(--border-hover);
-            background: rgba(255, 255, 255, 0.1);
-            transform: translateY(-2px);
+            transform: translateY(-1px);
         }
 
-        .btn-sm { padding: 0.4rem 0.75rem; font-size: 0.8rem; }
-        .btn-icon { padding: 0.5rem; border-radius: var(--radius-sm); }
+        .btn-danger {
+            background: rgba(239, 68, 68, 0.14);
+            color: #FCA5A5;
+            border: 1px solid rgba(239, 68, 68, 0.35);
+        }
+
+        [data-theme="light"] .btn-danger {
+            color: #B91C1C;
+        }
+
+        .btn-sm {
+            min-height: 36px;
+            padding: 0.35rem 0.7rem;
+            font-size: 0.8rem;
+        }
+
+        .btn-icon {
+            min-width: 38px;
+            padding: 0.45rem;
+            border-radius: var(--radius-sm);
+        }
 
         .badge {
             display: inline-flex;
             align-items: center;
             gap: 0.35rem;
-            padding: 0.25rem 0.75rem;
+            padding: 0.25rem 0.7rem;
             border-radius: 9999px;
             font-size: 0.75rem;
             font-weight: 600;
             background: var(--accent-glow);
             color: var(--accent-primary);
-            border: 1px solid rgba(168, 85, 247, 0.35);
+            border: 1px solid rgba(168, 85, 247, 0.32);
         }
 
-        .form-group { display: flex; flex-direction: column; gap: 0.375rem; margin-bottom: 1rem; }
-        .form-label { font-size: 0.8125rem; font-weight: 600; color: var(--text-secondary); }
+        .demo-tag {
+            font-family: var(--font-mono);
+            font-size: 0.7rem;
+            padding: 0.15rem 0.5rem;
+            border-radius: 6px;
+            background: rgba(34, 211, 238, 0.12);
+            color: var(--accent-cyan);
+            border: 1px solid rgba(34, 211, 238, 0.3);
+        }
+
+        /* Forms */
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 0.35rem;
+            margin-bottom: 0.9rem;
+        }
+
+        .form-label {
+            font-size: 0.8125rem;
+            font-weight: 600;
+            color: var(--text-secondary);
+        }
+
         .form-control, .form-select {
             width: 100%;
-            padding: 0.625rem 0.875rem;
-            background: rgba(11, 9, 20, 0.6);
-            backdrop-filter: blur(10px);
+            min-height: 40px;
+            padding: 0.55rem 0.8rem;
+            background: var(--bg-main);
             border: 1px solid var(--border-color);
             border-radius: var(--radius-md);
             color: var(--text-primary);
@@ -176,23 +286,37 @@
             box-shadow: 0 0 0 3px var(--accent-glow);
         }
 
-        textarea.form-control { min-height: 100px; resize: vertical; }
-
-        /* SUGGESTION CHIPS STYLING */
-        .chip-group {
-            display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 0.75rem;
+        textarea.form-control {
+            min-height: 92px;
+            resize: vertical;
         }
+
+        .form-error {
+            font-size: 0.78rem;
+            color: var(--error);
+            min-height: 1.1rem;
+        }
+
+        .chip-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.45rem;
+            margin-bottom: 0.75rem;
+        }
+
         .suggestion-chip {
             background: var(--bg-elevated);
             border: 1px solid var(--border-color);
-            border-radius: 50px;
-            padding: 0.35rem 0.85rem;
-            font-size: 0.75rem;
+            border-radius: 9999px;
+            padding: 0.35rem 0.75rem;
+            min-height: 32px;
+            font-size: 0.76rem;
             color: var(--text-secondary);
             cursor: pointer;
             transition: var(--transition);
         }
-        .suggestion-chip:hover, .suggestion-chip.selected {
+
+        .suggestion-chip:hover, .suggestion-chip.active {
             border-color: var(--accent-primary);
             color: var(--text-primary);
             background: var(--accent-glow);
@@ -201,12 +325,13 @@
         /* Toast Notifications */
         #toast-container {
             position: fixed;
-            bottom: 1.5rem;
-            right: 1.5rem;
+            bottom: 1.25rem;
+            right: 1.25rem;
             z-index: 9999;
             display: flex;
             flex-direction: column;
             gap: 0.5rem;
+            max-width: calc(100vw - 2.5rem);
             pointer-events: none;
         }
 
@@ -215,323 +340,748 @@
             backdrop-filter: blur(16px);
             color: var(--text-primary);
             border: 1px solid var(--border-color);
-            padding: 0.75rem 1rem;
+            padding: 0.7rem 0.95rem;
             border-radius: var(--radius-md);
             box-shadow: var(--shadow-lg);
             display: flex;
             align-items: center;
-            gap: 0.75rem;
-            font-size: 0.875rem;
+            gap: 0.65rem;
+            font-size: 0.85rem;
             pointer-events: auto;
-            animation: slideIn 0.3s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-        }
-
-        @keyframes slideIn {
-            from { transform: translateX(100%); opacity: 0; }
-            to { transform: translateX(0); opacity: 1; }
         }
 
         /* Modal System */
         .modal-overlay {
             position: fixed;
-            top: 0; left: 0; width: 100vw; height: 100vh;
-            background: rgba(0, 0, 0, 0.7);
-            backdrop-filter: blur(8px);
-            z-index: 1000;
-            display: flex;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.72);
+            backdrop-filter: blur(6px);
+            z-index: 1200;
+            display: none;
             align-items: center;
             justify-content: center;
-            opacity: 0; pointer-events: none;
-            transition: opacity 0.2s ease;
+            padding: 1rem;
         }
 
-        .modal-overlay.active { opacity: 1; pointer-events: auto; }
+        .modal-overlay.active {
+            display: flex;
+        }
+
         .modal-box {
             background: var(--bg-card);
-            backdrop-filter: blur(25px);
+            backdrop-filter: blur(22px);
             border: 1px solid var(--border-color);
             border-radius: var(--radius-lg);
-            width: 90%; max-width: 500px;
-            padding: 1.5rem;
+            width: 100%;
+            max-width: 580px;
+            max-height: 88vh;
+            overflow-y: auto;
+            padding: 1.4rem;
             box-shadow: var(--shadow-lg);
-            transform: scale(0.95);
-            transition: transform 0.2s ease;
         }
 
-        .modal-overlay.active .modal-box { transform: scale(1); }
-        .modal-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem; }
-        .modal-title { font-size: 1.125rem; font-weight: 700; color: var(--text-primary); }
-
-        /* Public Landing Page */
-        #public-landing { width: 100%; display: block; position: relative; z-index: 2; }
-        
-        .navbar {
-            position: fixed; top: 0; left: 0; width: 100%; z-index: 50;
-            background: rgba(11, 9, 20, 0.65);
-            backdrop-filter: blur(25px) saturate(180%);
-            -webkit-backdrop-filter: blur(25px) saturate(180%);
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 0.75rem;
+            margin-bottom: 1rem;
+            padding-bottom: 0.75rem;
             border-bottom: 1px solid var(--border-color);
-            padding: 1rem 5%;
-            display: flex; justify-content: space-between; align-items: center;
+        }
+
+        .modal-title {
+            font-size: 1.1rem;
+            font-weight: 700;
+        }
+
+        /* Landing Page */
+        #public-landing {
+            display: block;
+            width: 100%;
+            position: relative;
+            z-index: 2;
+        }
+
+        .navbar {
+            position: sticky;
+            top: 0;
+            width: 100%;
+            z-index: 60;
+            background: var(--bg-sidebar);
+            backdrop-filter: blur(22px);
+            -webkit-backdrop-filter: blur(22px);
+            border-bottom: 1px solid var(--border-color);
+            padding: 0.85rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 1rem;
+            flex-wrap: wrap;
         }
 
         .brand-logo {
-            display: flex; align-items: center; gap: 0.625rem;
-            font-size: 1.25rem; font-weight: 800; color: var(--text-primary);
-            text-decoration: none; cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.55rem;
+            font-size: 1.2rem;
+            font-weight: 800;
+            color: var(--text-primary);
+            background: transparent;
+            border: none;
+            cursor: pointer;
+            text-decoration: none;
         }
 
-        .brand-logo i { color: var(--accent-primary); }
+        .brand-logo i {
+            color: var(--accent-primary);
+        }
 
-        .nav-links { display: flex; gap: 1.75rem; align-items: center; list-style: none; }
-        .nav-link { color: var(--text-secondary); text-decoration: none; font-size: 0.875rem; font-weight: 500; transition: var(--transition); }
-        .nav-link:hover { color: var(--accent-primary); }
+        .nav-links {
+            display: flex;
+            gap: 1.4rem;
+            align-items: center;
+            list-style: none;
+            flex-wrap: wrap;
+        }
+
+        .nav-link {
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-size: 0.875rem;
+            font-weight: 500;
+            transition: var(--transition);
+        }
+
+        .nav-link:hover {
+            color: var(--accent-primary);
+        }
 
         .hero {
-            padding: 9rem 2rem 5rem;
-            max-width: 1200px; margin: 0 auto;
-            text-align: center; display: flex; flex-direction: column; align-items: center;
+            padding: 5.5rem 1.5rem 4rem;
+            max-width: 1200px;
+            margin: 0 auto;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
         }
 
         .hero h1 {
-            font-size: clamp(2.5rem, 5vw, 4.25rem);
-            font-weight: 800; line-height: 1.1; margin: 1.25rem 0;
-            background: linear-gradient(135deg, var(--text-primary) 0%, var(--accent-primary) 100%);
-            -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+            font-size: clamp(2.2rem, 5vw, 4rem);
+            font-weight: 800;
+            line-height: 1.12;
+            letter-spacing: -0.025em;
+            margin: 1rem 0;
+            background: linear-gradient(135deg, var(--text-primary) 20%, var(--accent-primary) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
         }
 
         .hero p {
-            font-size: 1.125rem; color: var(--text-secondary);
-            max-width: 680px; margin-bottom: 2rem;
+            font-size: 1.05rem;
+            color: var(--text-secondary);
+            max-width: 700px;
+            margin-bottom: 1.75rem;
         }
 
-        .hero-cta { display: flex; gap: 1rem; flex-wrap: wrap; justify-content: center; }
+        .hero-cta {
+            display: flex;
+            gap: 0.9rem;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
 
         .hero-preview {
-            margin-top: 4rem; width: 100%; max-width: 1000px;
+            margin-top: 3rem;
+            width: 100%;
+            max-width: 1020px;
             border-radius: var(--radius-lg);
             border: 1px solid var(--border-color);
             background: var(--bg-card);
             backdrop-filter: blur(20px);
             box-shadow: var(--shadow-lg);
-            overflow: hidden; padding: 0.5rem;
+            overflow: hidden;
+            text-align: left;
         }
+
         .hero-preview-bar {
-            height: 32px; background: var(--bg-sidebar); border-radius: var(--radius-md) var(--radius-md) 0 0;
-            display: flex; align-items: center; padding: 0 1rem; gap: 0.5rem;
+            height: 36px;
+            background: var(--bg-sidebar);
+            border-bottom: 1px solid var(--border-color);
+            display: flex;
+            align-items: center;
+            padding: 0 1rem;
+            gap: 0.45rem;
         }
-        .dot { width: 10px; height: 10px; border-radius: 50%; background: #EF4444; }
+
+        .dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: #EF4444;
+        }
+
         .dot:nth-child(2) { background: #F59E0B; }
         .dot:nth-child(3) { background: #22C55E; }
 
-        .section-padding { padding: 5rem 2rem; max-width: 1200px; margin: 0 auto; }
-        .section-header { text-align: center; margin-bottom: 3.5rem; }
-        .section-title { font-size: 2.2rem; font-weight: 800; margin-bottom: 0.75rem; }
-        .section-desc { color: var(--text-secondary); font-size: 1rem; max-width: 600px; margin: 0 auto; }
+        .preview-tabs {
+            display: flex;
+            gap: 0.4rem;
+            flex-wrap: wrap;
+            margin-bottom: 1rem;
+        }
 
-        /* REAL-TIME CALCULATOR CARD */
+        .section-padding {
+            padding: 4.25rem 1.5rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 2.5rem;
+        }
+
+        .section-title {
+            font-size: clamp(1.65rem, 3.2vw, 2.25rem);
+            font-weight: 800;
+            letter-spacing: -0.02em;
+            margin-top: 0.4rem;
+            margin-bottom: 0.6rem;
+        }
+
+        .section-desc {
+            color: var(--text-secondary);
+            font-size: 0.98rem;
+            max-width: 660px;
+            margin: 0 auto;
+        }
+
         .calculator-card {
             background: var(--bg-card);
             backdrop-filter: blur(20px);
             border: 1px solid var(--border-color);
             border-radius: var(--radius-lg);
-            padding: 2.5rem;
-            max-width: 800px;
-            margin: 0 auto 5rem;
-            box-shadow: inset 0 1px 1px var(--glass-highlight);
+            padding: 2rem;
+            max-width: 860px;
+            margin: 0 auto;
+            box-shadow: inset 0 1px 1px var(--glass-highlight), var(--shadow-md);
         }
 
-        .slider-control {
-            width: 100%; margin: 1.5rem 0;
-            accent-color: var(--accent-primary);
+        .roi-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 1rem;
         }
 
-        /* PROBLEM VS SOLUTION MATRIX */
+        .roi-results {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+            gap: 1rem;
+            margin-top: 1.5rem;
+            text-align: center;
+        }
+
+        .roi-metric {
+            background: var(--bg-elevated);
+            padding: 1.15rem;
+            border-radius: var(--radius-md);
+            border: 1px solid var(--border-color);
+        }
+
         .matrix-grid {
-            display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; margin-bottom: 5rem;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+            gap: 1.5rem;
         }
+
         .matrix-box {
             background: var(--bg-card);
             backdrop-filter: blur(20px);
             border: 1px solid var(--border-color);
             border-radius: var(--radius-lg);
-            padding: 2rem;
+            padding: 1.75rem;
         }
+
         .matrix-box.solution {
             border-color: var(--accent-primary);
-            box-shadow: 0 0 30px var(--accent-glow);
+            box-shadow: 0 0 28px var(--accent-glow);
         }
 
         .categories-grid {
-            display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 1.25rem;
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(255px, 1fr));
+            gap: 1.15rem;
         }
 
         .cat-card {
             background: var(--bg-card);
-            backdrop-filter: blur(20px);
-            -webkit-backdrop-filter: blur(20px);
+            backdrop-filter: blur(18px);
             border: 1px solid var(--border-color);
             border-radius: var(--radius-lg);
-            padding: 1.5rem;
+            padding: 1.35rem;
             transition: var(--transition);
-            cursor: pointer; display: flex; flex-direction: column; justify-content: space-between;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
             box-shadow: inset 0 1px 1px var(--glass-highlight);
         }
 
         .cat-card:hover {
             border-color: var(--border-hover);
-            transform: translateY(-4px);
+            transform: translateY(-3px);
             box-shadow: var(--shadow-lg);
         }
 
-        .cat-icon {
-            width: 44px; height: 44px; border-radius: var(--radius-md);
-            background: var(--accent-glow); color: var(--accent-primary);
-            display: flex; align-items: center; justify-content: center;
-            margin-bottom: 1.25rem; font-size: 1.25rem;
+        .cat-top-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 0.5rem;
+            margin-bottom: 0.9rem;
         }
 
-        .faq-accordion { max-width: 800px; margin: 0 auto; display: flex; flex-direction: column; gap: 1rem; }
-        .faq-item { background: var(--bg-card); backdrop-filter: blur(20px); border: 1px solid var(--border-color); border-radius: var(--radius-md); overflow: hidden; }
-        .faq-question { padding: 1.25rem; font-weight: 600; cursor: pointer; display: flex; justify-content: space-between; align-items: center; }
-        .faq-answer { padding: 0 1.25rem 1.25rem; color: var(--text-secondary); display: none; font-size: 0.9375rem; }
-        .faq-item.active .faq-answer { display: block; }
+        .cat-icon {
+            width: 42px;
+            height: 42px;
+            border-radius: var(--radius-md);
+            background: var(--accent-glow);
+            color: var(--accent-primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .faq-accordion {
+            max-width: 820px;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            gap: 0.85rem;
+        }
+
+        .faq-item {
+            background: var(--bg-card);
+            backdrop-filter: blur(18px);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-md);
+            overflow: hidden;
+        }
+
+        .faq-question {
+            width: 100%;
+            background: transparent;
+            border: none;
+            color: var(--text-primary);
+            padding: 1.1rem 1.25rem;
+            font-weight: 600;
+            font-size: 0.95rem;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            text-align: left;
+        }
+
+        .faq-answer {
+            padding: 0 1.25rem 1.15rem;
+            color: var(--text-secondary);
+            display: none;
+            font-size: 0.92rem;
+        }
+
+        .faq-item.open .faq-answer {
+            display: block;
+        }
 
         footer {
             border-top: 1px solid var(--border-color);
-            padding: 4rem 2rem 2rem; background: var(--bg-sidebar); backdrop-filter: blur(20px); margin-top: 4rem; position: relative; z-index: 2;
+            padding: 2.5rem 1.5rem;
+            background: var(--bg-sidebar);
+            margin-top: 3rem;
+            position: relative;
+            z-index: 2;
         }
 
         /* Dashboard Architecture */
-        #app-dashboard { display: none; min-height: 100vh; background: var(--bg-main); position: relative; z-index: 2; }
-        .dash-container { display: flex; width: 100vw; height: 100vh; overflow: hidden; }
-
-        /* Sidebar */
-        .sidebar {
-            width: 260px; background: var(--bg-sidebar);
-            backdrop-filter: blur(25px);
-            border-right: 1px solid var(--border-color);
-            display: flex; flex-direction: column;
-            transition: var(--transition); flex-shrink: 0; z-index: 40;
+        #app-dashboard {
+            display: none;
+            width: 100%;
+            min-height: 100vh;
+            min-height: 100dvh;
+            background: var(--bg-main);
+            position: relative;
+            z-index: 2;
         }
 
-        .sidebar-header { padding: 1.25rem; display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid var(--border-color); }
-        .sidebar-menu { padding: 1rem 0.75rem; flex: 1; overflow-y: auto; display: flex; flex-direction: column; gap: 0.25rem; }
-        .menu-label { font-size: 0.7rem; font-weight: 700; text-transform: uppercase; color: var(--text-muted); padding: 0.75rem 0.75rem 0.25rem; letter-spacing: 0.05em; }
+        .dash-container {
+            display: flex;
+            width: 100%;
+            min-height: 100vh;
+            min-height: 100dvh;
+        }
+
+        .sidebar {
+            width: 265px;
+            background: var(--bg-sidebar);
+            backdrop-filter: blur(22px);
+            border-right: 1px solid var(--border-color);
+            display: flex;
+            flex-direction: column;
+            transition: transform 0.25s ease, left 0.25s ease;
+            flex-shrink: 0;
+            z-index: 80;
+        }
+
+        .sidebar-header {
+            padding: 1rem 1.15rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .sidebar-menu {
+            padding: 0.85rem 0.7rem;
+            flex: 1;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 0.2rem;
+        }
+
+        .menu-label {
+            font-size: 0.7rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            color: var(--text-muted);
+            padding: 0.7rem 0.7rem 0.25rem;
+            letter-spacing: 0.05em;
+        }
 
         .nav-item {
-            display: flex; align-items: center; gap: 0.75rem;
-            padding: 0.625rem 0.75rem; border-radius: var(--radius-md);
-            color: var(--text-secondary); text-decoration: none;
-            font-size: 0.875rem; font-weight: 500; cursor: pointer;
-            transition: var(--transition); border: none; background: transparent; width: 100%; text-align: left;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.65rem;
+            min-height: 38px;
+            padding: 0.5rem 0.7rem;
+            border-radius: var(--radius-md);
+            color: var(--text-secondary);
+            font-size: 0.85rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: var(--transition);
+            border: 1px solid transparent;
+            background: transparent;
+            width: 100%;
+            text-align: left;
+        }
+
+        .nav-item-left {
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+            min-width: 0;
         }
 
         .nav-item:hover, .nav-item.active {
-            background: var(--bg-elevated); color: var(--text-primary);
+            background: var(--bg-elevated);
+            color: var(--text-primary);
         }
 
         .nav-item.active {
-            color: var(--accent-primary); font-weight: 600; border: 1px solid var(--border-color);
+            color: var(--accent-primary);
+            font-weight: 600;
+            border-color: var(--border-color);
         }
 
-        .nav-item i { font-size: 1.1rem; width: 20px; }
-
-        /* Dashboard Main View Area */
-        .main-wrapper { flex: 1; display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
+        .main-wrapper {
+            flex: 1;
+            min-width: 0;
+            display: flex;
+            flex-direction: column;
+        }
 
         .topbar {
-            height: 64px; background: var(--bg-sidebar);
-            backdrop-filter: blur(25px);
+            min-height: 62px;
+            background: var(--bg-sidebar);
+            backdrop-filter: blur(22px);
             border-bottom: 1px solid var(--border-color);
-            display: flex; align-items: center; justify-content: space-between;
-            padding: 0 1.5rem; flex-shrink: 0;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.75rem;
+            padding: 0.6rem 1.25rem;
+            flex-wrap: wrap;
         }
 
         .topbar-search {
-            position: relative; width: 320px;
+            position: relative;
+            width: min(340px, 56vw);
         }
+
         .topbar-search input {
-            padding-left: 2.25rem; height: 38px; font-size: 0.8125rem;
-        }
-        .topbar-search i {
-            position: absolute; left: 0.75rem; top: 50%; transform: translateY(-50%);
-            color: var(--text-muted); font-size: 0.9rem;
+            padding-left: 2.25rem;
+            min-height: 36px;
+            font-size: 0.82rem;
         }
 
-        .topbar-actions { display: flex; align-items: center; gap: 0.75rem; }
-
-        .content-area { flex: 1; overflow-y: auto; padding: 1.75rem; background: var(--bg-main); }
-
-        /* Workspace Views */
-        .workspace-view { display: none; }
-        .workspace-view.active { display: block; animation: fadeIn 0.25s ease; }
-
-        @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
-
-        /* Workspace Grid Split Layout */
-        .tool-layout { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; align-items: start; }
-        @media (max-width: 1024px) { .tool-layout { grid-template-columns: 1fr; } }
-
-        .panel-card {
+        .search-dropdown {
+            position: absolute;
+            top: calc(100% + 6px);
+            left: 0;
+            right: 0;
             background: var(--bg-card);
             backdrop-filter: blur(20px);
             border: 1px solid var(--border-color);
+            border-radius: var(--radius-md);
+            box-shadow: var(--shadow-lg);
+            z-index: 95;
+            max-height: 290px;
+            overflow-y: auto;
+            display: none;
+        }
+
+        .search-dropdown.open {
+            display: block;
+        }
+
+        .search-result-item {
+            width: 100%;
+            background: transparent;
+            border: none;
+            border-bottom: 1px solid var(--border-color);
+            color: var(--text-primary);
+            padding: 0.6rem 0.85rem;
+            text-align: left;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 0.82rem;
+        }
+
+        .search-result-item:last-child {
+            border-bottom: none;
+        }
+
+        .search-result-item:hover {
+            background: var(--bg-elevated);
+        }
+
+        .topbar-actions {
+            display: flex;
+            align-items: center;
+            gap: 0.55rem;
+            flex-wrap: wrap;
+        }
+
+        .content-area {
+            flex: 1;
+            padding: 1.5rem;
+        }
+
+        .workspace-view {
+            display: none;
+        }
+
+        .workspace-view.active {
+            display: block;
+        }
+
+        .filter-bar {
+            display: flex;
+            gap: 0.6rem;
+            flex-wrap: wrap;
+            align-items: center;
+            margin-bottom: 1.25rem;
+        }
+
+        .tool-layout {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.4rem;
+            align-items: start;
+        }
+
+        .panel-card {
+            background: var(--bg-card);
+            backdrop-filter: blur(18px);
+            border: 1px solid var(--border-color);
             border-radius: var(--radius-lg);
-            padding: 1.5rem; box-shadow: var(--shadow-sm);
+            padding: 1.35rem;
+            box-shadow: var(--shadow-sm);
         }
 
         .output-box {
             background: var(--bg-main);
             border: 1px solid var(--border-color);
             border-radius: var(--radius-md);
-            padding: 1rem; min-height: 250px; font-size: 0.875rem;
-            color: var(--text-primary); white-space: pre-wrap; font-family: var(--font-sans);
-            position: relative;
+            padding: 1rem;
+            min-height: 240px;
+            max-height: 520px;
+            overflow-y: auto;
+            font-size: 0.875rem;
+            color: var(--text-primary);
+            white-space: pre-wrap;
+            word-break: break-word;
+            font-family: var(--font-sans);
         }
 
         .output-box.code-mode {
-            font-family: var(--font-mono); font-size: 0.8125rem; background: #07060D; color: #E2E8F0;
+            font-family: var(--font-mono);
+            font-size: 0.8rem;
         }
 
-        .output-toolbar { display: flex; justify-content: flex-end; gap: 0.5rem; margin-top: 0.75rem; }
+        .output-toolbar {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: flex-end;
+            gap: 0.45rem;
+            margin-top: 0.75rem;
+        }
 
         /* Chat Assistant View */
-        .chat-container { display: flex; flex-direction: column; height: calc(100vh - 120px); }
-        .chat-messages { flex: 1; overflow-y: auto; padding: 1rem; display: flex; flex-direction: column; gap: 1rem; }
-        .message-bubble { max-width: 75%; padding: 0.875rem 1.125rem; border-radius: var(--radius-lg); font-size: 0.875rem; line-height: 1.5; }
-        .message-user { align-self: flex-end; background: var(--accent-primary); color: #FFF; border-bottom-right-radius: 2px; }
-        .message-ai { align-self: flex-start; background: var(--bg-card); backdrop-filter: blur(12px); border: 1px solid var(--border-color); color: var(--text-primary); border-bottom-left-radius: 2px; }
+        .chat-container {
+            display: flex;
+            flex-direction: column;
+            min-height: 520px;
+            max-height: calc(100vh - 150px);
+        }
 
-        /* Dashboard Overview Grid */
-        .dash-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1.25rem; margin-bottom: 2rem; }
-        .stat-card { background: var(--bg-card); backdrop-filter: blur(20px); border: 1px solid var(--border-color); padding: 1.25rem; border-radius: var(--radius-md); }
+        .chat-messages {
+            flex: 1;
+            overflow-y: auto;
+            padding: 0.9rem 0.25rem;
+            display: flex;
+            flex-direction: column;
+            gap: 0.85rem;
+        }
 
-        /* Mobile Adjustments */
+        .message-bubble {
+            max-width: min(82%, 680px);
+            padding: 0.8rem 1rem;
+            border-radius: var(--radius-lg);
+            font-size: 0.875rem;
+            line-height: 1.5;
+            white-space: pre-wrap;
+            word-break: break-word;
+        }
+
+        .message-user {
+            align-self: flex-end;
+            background: var(--accent-primary);
+            color: #FFFFFF;
+            border-bottom-right-radius: 4px;
+        }
+
+        .message-ai {
+            align-self: flex-start;
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            color: var(--text-primary);
+            border-bottom-left-radius: 4px;
+        }
+
+        .message-meta {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.75rem;
+            margin-top: 0.45rem;
+            font-size: 0.72rem;
+            opacity: 0.8;
+        }
+
+        .dash-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .stat-card {
+            background: var(--bg-card);
+            backdrop-filter: blur(18px);
+            border: 1px solid var(--border-color);
+            padding: 1.15rem;
+            border-radius: var(--radius-md);
+        }
+
+        .saved-item-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            padding: 1rem 1.15rem;
+            border-radius: var(--radius-md);
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .saved-preview {
+            font-size: 0.82rem;
+            color: var(--text-secondary);
+            white-space: pre-wrap;
+            max-height: 68px;
+            overflow: hidden;
+            margin-top: 0.4rem;
+        }
+
+        .sidebar-backdrop {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.55);
+            z-index: 75;
+        }
+
         @media (max-width: 768px) {
-            .sidebar { position: fixed; left: -260px; height: 100vh; }
-            .sidebar.mobile-open { left: 0; }
-            .topbar-search { display: none; }
-            .hero h1 { font-size: 2.25rem; }
-            .matrix-grid { grid-template-columns: 1fr; }
+            .sidebar {
+                position: fixed;
+                left: -275px;
+                top: 0;
+                bottom: 0;
+                height: 100vh;
+                height: 100dvh;
+            }
+            .sidebar.mobile-open {
+                left: 0;
+            }
+            .sidebar-backdrop.open {
+                display: block;
+            }
+            .content-area {
+                padding: 1rem;
+            }
+            .calculator-card {
+                padding: 1.25rem;
+            }
         }
     </style>
 </head>
 <body>
+    <a href="#main-content" class="skip-link">Skip to main content</a>
 
-    <!-- AMBIENT BLOBS -->
-    <div class="ambient-blob blob-1"></div>
-    <div class="ambient-blob blob-2"></div>
+    <div class="ambient-blob blob-1" aria-hidden="true"></div>
+    <div class="ambient-blob blob-2" aria-hidden="true"></div>
 
-    <!-- Toast Notification Container -->
-    <div id="toast-container"></div>
+    <!-- Toast Notifications -->
+    <div id="toast-container" role="status" aria-live="polite"></div>
 
-    <!-- Reusable Modal System -->
-    <div class="modal-overlay" id="app-modal">
+    <!-- Reusable Accessible Modal -->
+    <div class="modal-overlay" id="app-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
         <div class="modal-box">
             <div class="modal-header">
-                <h3 class="modal-title" id="modal-title">Modal Title</h3>
-                <button class="btn btn-secondary btn-sm btn-icon" onclick="closeModal()"><i data-lucide="x"></i></button>
+                <h3 class="modal-title" id="modal-title">Modal</h3>
+                <button type="button" class="btn btn-secondary btn-sm btn-icon" onclick="closeModal()" aria-label="Close modal">
+                    <i data-lucide="x"></i>
+                </button>
             </div>
             <div id="modal-body"></div>
         </div>
@@ -539,195 +1089,210 @@
 
     <!-- 1. PUBLIC LANDING PAGE -->
     <div id="public-landing">
-        <nav class="navbar">
-            <div class="brand-logo" onclick="showLanding()">
+        <header class="navbar">
+            <button type="button" class="brand-logo" onclick="showLanding()" aria-label="Omnexa AI Home">
                 <i data-lucide="sparkles"></i>
                 <span>Omnexa AI</span>
+            </button>
+            <nav aria-label="Primary sections">
+                <ul class="nav-links">
+                    <li><a href="#features" class="nav-link">Features</a></li>
+                    <li><a href="#categories" class="nav-link">13 AI Tools</a></li>
+                    <li><a href="#calculator" class="nav-link">ROI Calculator</a></li>
+                    <li><a href="#faq" class="nav-link">FAQ</a></li>
+                </ul>
+            </nav>
+            <div style="display: flex; gap: 0.6rem; align-items: center; flex-wrap: wrap;">
+                <span class="demo-tag">Demo Suite · 13 Tools</span>
+                <button type="button" class="btn btn-secondary btn-icon" onclick="toggleTheme()" aria-label="Toggle color theme">
+                    <i data-lucide="sun" class="theme-icon"></i>
+                </button>
+                <button type="button" class="btn btn-primary" onclick="launchApp('overview')">Launch Workspace</button>
             </div>
-            <ul class="nav-links">
-                <li><a href="#features" class="nav-link">Features</a></li>
-                <li><a href="#categories" class="nav-link">AI Tools</a></li>
-                <li><a href="#calculator" class="nav-link">Savings Calculator</a></li>
-                <li><a href="#faq" class="nav-link">FAQ</a></li>
-            </ul>
-            <div style="display: flex; gap: 0.75rem; align-items: center;">
-                <span class="badge" style="background: rgba(34, 197, 94, 0.15); color: #22C55E; border-color: rgba(34, 197, 94, 0.3);">● 13 AI Engines Operational ⚡</span>
-                <button class="btn btn-secondary btn-icon" onclick="toggleTheme()" aria-label="Toggle Theme"><i data-lucide="sun" class="theme-icon"></i></button>
-                <button class="btn btn-primary" onclick="launchApp('dashboard')">Launch Dashboard</button>
-            </div>
-        </nav>
+        </header>
 
-        <section class="hero">
-            <span class="badge"><i data-lucide="zap"></i> Intelligence for Every Workflow</span>
-            <h1>One Intelligent Workspace for All Your AI Tasks</h1>
-            <p>Omnexa AI unifies writing, coding, career, finance, education, social media, and analytics tools into a single seamless SaaS dashboard.</p>
-            <div class="hero-cta">
-                <button class="btn btn-primary" onclick="launchApp('dashboard')">Open Workspace Dashboard <i data-lucide="arrow-right"></i></button>
-                <a href="#categories" class="btn btn-secondary">Explore 13 AI Categories</a>
-            </div>
-
-            <div class="hero-preview">
-                <div class="hero-preview-bar">
-                    <span class="dot"></span><span class="dot"></span><span class="dot"></span>
-                    <span style="font-size:0.75rem; color:var(--text-muted); margin-left: auto;">app.omnexa.ai/dashboard</span>
+        <main id="main-content">
+            <section class="hero">
+                <span class="badge"><i data-lucide="zap"></i> Unified AI Productivity Suite</span>
+                <h1>One Workspace for Writing, Code, Finance &amp; Strategy</h1>
+                <p>Omnexa AI brings 13 specialized task workspaces, an interactive ROI estimator, saved local projects, and a unified demo assistant into a single responsive interface.</p>
+                <div class="hero-cta">
+                    <button type="button" class="btn btn-primary" onclick="launchApp('overview')">
+                        Open Workspace Dashboard <i data-lucide="arrow-right"></i>
+                    </button>
+                    <a href="#categories" class="btn btn-secondary">Explore All 13 AI Tools</a>
                 </div>
-                <div style="padding: 1.5rem; text-align: left; background: var(--bg-main);">
-                    <div style="display: grid; grid-template-columns: 200px 1fr; gap: 1.5rem; min-height: 240px;">
-                        <div style="background: var(--bg-sidebar); border-radius: var(--radius-md); padding: 1rem; border:1px solid var(--border-color);">
-                            <div style="height: 12px; width: 60%; background: var(--accent-primary); border-radius: 4px; margin-bottom: 1rem;"></div>
-                            <div style="height: 8px; width: 80%; background: var(--border-color); border-radius: 4px; margin-bottom: 0.5rem;"></div>
-                            <div style="height: 8px; width: 70%; background: var(--border-color); border-radius: 4px; margin-bottom: 0.5rem;"></div>
-                            <div style="height: 8px; width: 90%; background: var(--border-color); border-radius: 4px;"></div>
+
+                <!-- Interactive Dashboard Preview -->
+                <div class="hero-preview">
+                    <div class="hero-preview-bar">
+                        <span class="dot"></span><span class="dot"></span><span class="dot"></span>
+                        <span style="font-size:0.75rem; color:var(--text-muted); margin-left: auto; font-family:var(--font-mono);">omnexaai.vercel.app · Interactive Preview</span>
+                    </div>
+                    <div style="padding: 1.35rem;">
+                        <div class="preview-tabs" role="tablist" aria-label="Preview workspace examples">
+                            <button type="button" class="suggestion-chip active" data-preview-key="code" onclick="setHeroPreview('code', this)">CodePilot AI</button>
+                            <button type="button" class="suggestion-chip" data-preview-key="write" onclick="setHeroPreview('write', this)">WriteFlow AI</button>
+                            <button type="button" class="suggestion-chip" data-preview-key="finance" onclick="setHeroPreview('finance', this)">Finora AI</button>
                         </div>
-                        <div style="background: var(--bg-card); border-radius: var(--radius-md); padding: 1.25rem; border:1px solid var(--border-color);">
-                            <h4 style="font-size: 0.9rem; margin-bottom: 0.5rem; color: var(--accent-primary);">&gt; WriteFlow AI Assistant Active</h4>
-                            <p style="font-size: 0.85rem; color: var(--text-secondary);">"Generating targeted strategic campaign copy for tech startup launch sequence..."</p>
-                            <div style="margin-top: 1rem; padding: 0.75rem; background: var(--bg-main); border-radius: var(--radius-sm); border:1px solid var(--border-color); font-family: var(--font-mono); font-size: 0.75rem; color: var(--text-muted);">
-                                [STATUS 200] Optimized 3 content variations across tone spectrum (Professional, Bold, Concise).
-                            </div>
+                        <div id="hero-preview-body" style="background: var(--bg-main); border: 1px solid var(--border-color); border-radius: var(--radius-md); padding: 1.1rem; font-family: var(--font-mono); font-size: 0.8rem; color: var(--text-secondary);">
+// Sample local output · CodePilot AI (TypeScript)
+export function chunkItems&lt;T&gt;(items: T[], size = 10): T[][] {
+  if (size &lt;= 0) return [items];
+  const pages: T[][] = [];
+  for (let i = 0; i &lt; items.length; i += size) pages.push(items.slice(i, i + size));
+  return pages;
+}
                         </div>
                     </div>
                 </div>
-            </div>
-        </section>
+            </section>
 
-        <!-- REAL-TIME PRODUCTIVITY & TIME SAVED CALCULATOR -->
-        <section id="calculator" class="section-padding">
-            <div class="section-header">
-                <span class="badge">ROI Estimator</span>
-                <h2 class="section-title">Calculate Your Time & Cost Savings</h2>
-                <p class="section-desc">See how much time and money Omnexa AI saves your team weekly.</p>
-            </div>
-            <div class="calculator-card">
-                <div style="display: flex; justify-content: space-between; align-items: center;">
-                    <label class="form-label" style="font-size: 1rem;">Hours spent weekly on writing &amp; coding:</label>
-                    <span id="hours-val" style="font-size: 1.25rem; font-weight: 800; color: var(--accent-primary);">15 Hours</span>
-                </div>
-                <input type="range" min="2" max="40" value="15" class="slider-control" id="hours-slider" oninput="updateCalculator(this.value)">
-                
-                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; margin-top: 2rem; text-align: center;">
-                    <div style="background: var(--bg-elevated); padding: 1.5rem; border-radius: var(--radius-md); border: 1px solid var(--border-color);">
-                        <span style="font-size: 0.8rem; color: var(--text-muted); text-transform: uppercase;">Weekly Hours Saved</span>
-                        <div id="saved-hours" style="font-size: 2.2rem; font-weight: 800; color: var(--accent-primary); margin-top: 0.25rem;">11.2 hrs</div>
-                    </div>
-                    <div style="background: var(--bg-elevated); padding: 1.5rem; border-radius: var(--radius-md); border: 1px solid var(--border-color);">
-                        <span style="font-size: 0.8rem; color: var(--text-muted); text-transform: uppercase;">Estimated Monthly Savings</span>
-                        <div id="saved-money" style="font-size: 2.2rem; font-weight: 800; color: var(--success); margin-top: 0.25rem;">$1,120</div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- PROBLEM VS SOLUTION COMPARISON MATRIX -->
-        <section class="section-padding">
-            <div class="section-header">
-                <h2 class="section-title">Traditional Tools vs. Omnexa AI Workspace</h2>
-            </div>
-            <div class="matrix-grid">
-                <div class="matrix-box">
-                    <h3 style="font-size: 1.2rem; color: var(--error); margin-bottom: 1rem;">🐌 Traditional Fragmented Workflows</h3>
-                    <ul style="list-style: none; display: flex; flex-direction: column; gap: 0.85rem; color: var(--text-secondary); font-size: 0.9rem;">
-                        <li>❌ Paying for 5+ separate AI subscriptions ($150+/mo)</li>
-                        <li>❌ Constant context switching and tab clutter</li>
-                        <li>❌ Manual typing and prompt engineering from scratch</li>
-                        <li>❌ Unclear data privacy and remote storage logging</li>
-                    </ul>
-                </div>
-                <div class="matrix-box solution">
-                    <h3 style="font-size: 1.2rem; color: var(--accent-primary); margin-bottom: 1rem;">⚡ Omnexa AI Unified Platform</h3>
-                    <ul style="list-style: none; display: flex; flex-direction: column; gap: 0.85rem; color: var(--text-primary); font-size: 0.9rem;">
-                        <li>✔ 13 specialized AI productivity suites in 1 dashboard</li>
-                        <li>✔ Pre-built clickable suggestion chips (Zero manual typing needed)</li>
-                        <li>✔ One-click prompt enhancement & multi-model toggle</li>
-                        <li>✔ 100% Client-side local data storage & zero-log privacy</li>
-                    </ul>
-                </div>
-            </div>
-        </section>
-
-        <section id="categories" class="section-padding">
-            <div class="section-header">
-                <span class="badge">Comprehensive Suite</span>
-                <h2 class="section-title">13 Specialized AI Workspaces</h2>
-                <p class="section-desc">Purpose-built intelligent tools tailored for creators, developers, students, and businesses.</p>
-            </div>
-            <div class="categories-grid" id="landing-categories-grid">
-                <!-- Rendered Dynamically -->
-            </div>
-        </section>
-
-        <!-- LIVE AI OUTPUT SHOWCASE / GALLERY -->
-        <section class="section-padding">
-            <div class="section-header">
-                <h2 class="section-title">Real Outputs Generated by Omnexa AI</h2>
-            </div>
-            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.5rem;">
-                <div class="cat-card">
-                    <span class="badge" style="margin-bottom: 0.5rem;">CodePilot AI</span>
-                    <h4 style="margin-bottom: 0.5rem;">Optimized Python Script</h4>
-                    <pre style="font-family: var(--font-mono); font-size: 0.75rem; color: var(--accent-primary); background: rgba(0,0,0,0.4); padding: 0.75rem; border-radius: 6px;">def optimize_data(df):
-    return df.drop_duplicates().fillna(0)</pre>
-                </div>
-                <div class="cat-card">
-                    <span class="badge" style="margin-bottom: 0.5rem;">WriteFlow AI</span>
-                    <h4 style="margin-bottom: 0.5rem;">High-Convert Sales Copy</h4>
-                    <p style="font-size: 0.85rem; color: var(--text-secondary); font-style: italic;">"Unlock instant developer speed with our single-file glassmorphic dashboard..."</p>
-                </div>
-                <div class="cat-card">
-                    <span class="badge" style="margin-bottom: 0.5rem;">Finora AI</span>
-                    <h4 style="margin-bottom: 0.5rem;">Structured Budget Model</h4>
-                    <p style="font-size: 0.85rem; color: var(--text-secondary);">45% Core Ops | 25% Acquisition | 20% Reserve | 10% Tools</p>
-                </div>
-            </div>
-        </section>
-
-        <section id="features" class="section-padding" style="background: var(--bg-sidebar); max-width: 100%;">
-            <div style="max-width: 1200px; margin: 0 auto;">
+            <!-- ROI SAVINGS CALCULATOR -->
+            <section id="calculator" class="section-padding">
                 <div class="section-header">
-                    <h2 class="section-title">Engineered for Commercial Speed</h2>
-                    <p class="section-desc">Replace dozens of fragmented AI subscriptions with one unified high-performance platform.</p>
+                    <span class="badge"><i data-lucide="calculator"></i> Savings Estimator</span>
+                    <h2 class="section-title">Estimate Weekly &amp; Monthly Time Savings</h2>
+                    <p class="section-desc">Adjust your assumptions below. Figures are illustrative estimates only—not guaranteed financial or productivity outcomes.</p>
                 </div>
-                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 2rem;">
-                    <div style="background: var(--bg-card); padding: 1.75rem; border-radius: var(--radius-lg); border:1px solid var(--border-color);">
-                        <i data-lucide="layers" style="color:var(--accent-primary); margin-bottom:1rem;"></i>
-                        <h3 style="font-size:1.1rem; margin-bottom:0.5rem;">Single Unified Dashboard</h3>
-                        <p style="color:var(--text-secondary); font-size:0.9rem;">Access content generation, code output, financial modeling, and data analytics without switching tabs.</p>
-                    </div>
-                    <div style="background: var(--bg-card); padding: 1.75rem; border-radius: var(--radius-lg); border:1px solid var(--border-color);">
-                        <i data-lucide="shield-check" style="color:var(--accent-primary); margin-bottom:1rem;"></i>
-                        <h3 style="font-size:1.1rem; margin-bottom:0.5rem;">Zero-Data Logging Privacy</h3>
-                        <p style="color:var(--text-secondary); font-size:0.9rem;">Your project history, saved prompts, and settings are preserved directly inside your local browser storage.</p>
-                    </div>
-                    <div style="background: var(--bg-card); padding: 1.75rem; border-radius: var(--radius-lg); border:1px solid var(--border-color);">
-                        <i data-lucide="sliders" style="color:var(--accent-primary); margin-bottom:1rem;"></i>
-                        <h3 style="font-size:1.1rem; margin-bottom:0.5rem;">Precision Control Knobs</h3>
-                        <p style="color:var(--text-secondary); font-size:0.9rem;">Fine-tune tone, audience target, complexity level, and code languages with dedicated control suites.</p>
-                    </div>
-                </div>
-            </div>
-        </section>
 
-        <section id="faq" class="section-padding" style="background: var(--bg-sidebar); max-width: 100%;">
-            <div style="max-width: 1200px; margin: 0 auto;">
+                <div class="calculator-card">
+                    <div class="roi-grid">
+                        <div class="form-group">
+                            <label class="form-label" for="roi-weekly-hours">Weekly Hours on Task (<span id="roi-hours-label">15h</span>)</label>
+                            <input type="range" min="1" max="60" step="1" value="15" id="roi-weekly-hours" oninput="calculateROI()">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label" for="roi-saved-pct">Estimated Time Saved (%)</label>
+                            <input type="number" min="1" max="90" step="1" value="50" class="form-control" id="roi-saved-pct" oninput="calculateROI()">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label" for="roi-hourly-rate">Hourly Value ($ / hr)</label>
+                            <input type="number" min="1" max="1000" step="1" value="40" class="form-control" id="roi-hourly-rate" oninput="calculateROI()">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label" for="roi-weeks-month">Weeks per Month</label>
+                            <input type="number" min="1" max="5" step="0.5" value="4.33" class="form-control" id="roi-weeks-month" oninput="calculateROI()">
+                        </div>
+                    </div>
+
+                    <p class="form-error" id="roi-error" role="alert"></p>
+
+                    <div class="roi-results">
+                        <div class="roi-metric">
+                            <span style="font-size:0.75rem; color:var(--text-muted); text-transform:uppercase; font-weight:700;">Weekly Time Saved</span>
+                            <div id="roi-out-weekly-hrs" style="font-size:1.75rem; font-weight:800; color:var(--accent-cyan); margin-top:0.25rem;">7.5 hrs</div>
+                        </div>
+                        <div class="roi-metric">
+                            <span style="font-size:0.75rem; color:var(--text-muted); text-transform:uppercase; font-weight:700;">Monthly Time Saved</span>
+                            <div id="roi-out-monthly-hrs" style="font-size:1.75rem; font-weight:800; color:var(--accent-primary); margin-top:0.25rem;">32.5 hrs</div>
+                        </div>
+                        <div class="roi-metric">
+                            <span style="font-size:0.75rem; color:var(--text-muted); text-transform:uppercase; font-weight:700;">Est. Monthly Savings</span>
+                            <div id="roi-out-monthly-money" style="font-size:1.75rem; font-weight:800; color:var(--success); margin-top:0.25rem;">$1,300</div>
+                        </div>
+                    </div>
+                    <p id="roi-assumptions" style="margin-top:1rem; font-size:0.78rem; color:var(--text-muted); text-align:center;"></p>
+                </div>
+            </section>
+
+            <!-- TRADITIONAL TOOLS VS UNIFIED WORKSPACE -->
+            <section class="section-padding">
+                <div class="section-header">
+                    <h2 class="section-title">Fragmented Tools vs. Unified Workspace</h2>
+                    <p class="section-desc">Compare jumping between separate prompts and notes against a structured, local-first workspace.</p>
+                </div>
+                <div class="matrix-grid">
+                    <div class="matrix-box">
+                        <h3 style="font-size: 1.1rem; color: var(--error); margin-bottom: 0.9rem;">Scattered Workflows</h3>
+                        <ul style="list-style: none; display: flex; flex-direction: column; gap: 0.7rem; color: var(--text-secondary); font-size: 0.9rem;">
+                            <li>• Rewriting context every time you switch from copy to code or planning</li>
+                            <li>• Losing track of past prompts and generated drafts across tabs</li>
+                            <li>• Generic text boxes without task-specific fields</li>
+                        </ul>
+                    </div>
+                    <div class="matrix-box solution">
+                        <h3 style="font-size: 1.1rem; color: var(--accent-primary); margin-bottom: 0.9rem;">Omnexa AI Workspace</h3>
+                        <ul style="list-style: none; display: flex; flex-direction: column; gap: 0.7rem; font-size: 0.9rem;">
+                            <li>• 13 dedicated workspaces with domain-tailored controls &amp; chips</li>
+                            <li>• Saved projects library with search, rename, reuse, and file export</li>
+                            <li>• Local browser persistence with transparent demo disclosures</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 13 WORKSPACES SHOWCASE -->
+            <section id="categories" class="section-padding">
+                <div class="section-header">
+                    <span class="badge"><i data-lucide="grid"></i> 13 Specialized Workspaces</span>
+                    <h2 class="section-title">Purpose-Built AI Tools</h2>
+                    <p class="section-desc">Click any tool card to open its workspace directly inside the dashboard.</p>
+                </div>
+                <div class="categories-grid" id="landing-categories-grid"></div>
+            </section>
+
+            <!-- FEATURES -->
+            <section id="features" class="section-padding">
+                <div class="section-header">
+                    <h2 class="section-title">Designed for Clarity &amp; Speed</h2>
+                    <p class="section-desc">Clean single-page architecture with zero external backend dependencies.</p>
+                </div>
+                <div class="matrix-grid">
+                    <div class="matrix-box">
+                        <i data-lucide="sliders" style="color:var(--accent-primary); margin-bottom:0.75rem;"></i>
+                        <h3 style="font-size:1.05rem; margin-bottom:0.4rem;">Tailored Tool Inputs</h3>
+                        <p style="color:var(--text-secondary); font-size:0.88rem;">Each of the 13 tools offers relevant parameters alongside prompt chips, regenerate, clear, copy, save, and download actions.</p>
+                    </div>
+                    <div class="matrix-box">
+                        <i data-lucide="folder-check" style="color:var(--accent-cyan); margin-bottom:0.75rem;"></i>
+                        <h3 style="font-size:1.05rem; margin-bottom:0.4rem;">Local Project Library</h3>
+                        <p style="color:var(--text-secondary); font-size:0.88rem;">Save outputs with timestamps, search and rename saved work, reload prompts into workspaces, or export files locally.</p>
+                    </div>
+                    <div class="matrix-box">
+                        <i data-lucide="shield-check" style="color:var(--success); margin-bottom:0.75rem;"></i>
+                        <h3 style="font-size:1.05rem; margin-bottom:0.4rem;">Honest Demo Transparency</h3>
+                        <p style="color:var(--text-secondary); font-size:0.88rem;">Clearly identifies simulated local responses and illustrative estimates without faking live external API calls.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- FAQ -->
+            <section id="faq" class="section-padding">
                 <div class="section-header">
                     <h2 class="section-title">Frequently Asked Questions</h2>
                 </div>
                 <div class="faq-accordion">
-                    <div class="faq-item active" onclick="toggleFaq(this)">
-                        <div class="faq-question">What is Omnexa AI? <i data-lucide="chevron-down"></i></div>
-                        <div class="faq-answer">Omnexa AI is an all-in-one AI productivity workspace bringing together specialized generators for copy, code, career, finance, learning, video scripts, and data analytics into one single interface.</div>
+                    <div class="faq-item open">
+                        <button type="button" class="faq-question" aria-expanded="true" onclick="toggleFaq(this.parentElement)">
+                            <span>Are the workspace outputs connected to a live external AI API?</span>
+                            <i data-lucide="chevron-down"></i>
+                        </button>
+                        <div class="faq-answer">
+                            No. Omnexa AI runs a client-side context-aware demo generator in your browser so all 13 workspaces, saved projects, exports, and assistant flows work reliably without requiring an API key or backend server.
+                        </div>
                     </div>
-                    <div class="faq-item" onclick="toggleFaq(this)">
-                        <div class="faq-question">Does this platform run in browser? <i data-lucide="chevron-down"></i></div>
-                        <div class="faq-answer">Yes! Omnexa AI is built as an ultra-fast frontend application. All saved items and settings persist locally inside your browser via LocalStorage.</div>
+                    <div class="faq-item">
+                        <button type="button" class="faq-question" aria-expanded="false" onclick="toggleFaq(this.parentElement)">
+                            <span>Where are my saved projects, favourites, and settings stored?</span>
+                            <i data-lucide="chevron-down"></i>
+                        </button>
+                        <div class="faq-answer">
+                            They are stored locally in your browser's <code>localStorage</code>. Clearing browser data or using the "Clear Local Storage Data" button in Workspace Settings (with confirmation) removes them.
+                        </div>
                     </div>
-                    <div class="faq-item" onclick="toggleFaq(this)">
-                        <div class="faq-question">Are the AI outputs functional? <i data-lucide="chevron-down"></i></div>
-                        <div class="faq-answer">Yes, all 13 tool categories feature dynamic input controls and pre-built suggestion chips that generate tailored, context-aware sample results ready to copy and save.</div>
+                    <div class="faq-item">
+                        <button type="button" class="faq-question" aria-expanded="false" onclick="toggleFaq(this.parentElement)">
+                            <span>Can I export generated results from a workspace?</span>
+                            <i data-lucide="chevron-down"></i>
+                        </button>
+                        <div class="faq-answer">
+                            Yes. Every workspace includes Copy, Save, Regenerate, Clear, and file download buttons (including code extensions for CodePilot AI or Markdown/text exports).
+                        </div>
                     </div>
                 </div>
-            </div>
-        </section>
+            </section>
+        </main>
 
         <footer>
             <div style="max-width: 1200px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem;">
@@ -735,556 +1300,1456 @@
                     <i data-lucide="sparkles"></i>
                     <span>Omnexa AI</span>
                 </div>
-                <p style="color: var(--text-muted); font-size: 0.85rem;">© 2026 Omnexa AI Platform Inc. Intelligence for Every Workflow.</p>
+                <p style="color: var(--text-muted); font-size: 0.85rem;">© <span id="footer-year">2026</span> Omnexa AI Demo Workspace · Client-Side Simulation</p>
             </div>
         </footer>
     </div>
 
     <!-- 2. APPLICATION DASHBOARD -->
     <div id="app-dashboard">
+        <div class="sidebar-backdrop" id="sidebar-backdrop" onclick="closeMobileSidebar()"></div>
         <div class="dash-container">
             <!-- Sidebar -->
-            <aside class="sidebar" id="app-sidebar">
+            <aside class="sidebar" id="app-sidebar" aria-label="Workspace navigation">
                 <div class="sidebar-header">
-                    <div class="brand-logo" onclick="showLanding()" style="font-size: 1.1rem;">
+                    <button type="button" class="brand-logo" onclick="showLanding()" style="font-size: 1.05rem;">
                         <i data-lucide="sparkles"></i>
                         <span>Omnexa AI</span>
-                    </div>
-                    <button class="btn btn-secondary btn-sm btn-icon" onclick="toggleMobileSidebar()" style="display: none;" id="sidebar-close-btn"><i data-lucide="x"></i></button>
+                    </button>
+                    <button type="button" class="btn btn-secondary btn-sm btn-icon" onclick="closeMobileSidebar()" aria-label="Close sidebar">
+                        <i data-lucide="x"></i>
+                    </button>
                 </div>
+
                 <div class="sidebar-menu">
-                    <button class="nav-item active" onclick="switchTab('overview')"><i data-lucide="layout-dashboard"></i> Overview</button>
-                    <button class="nav-item" onclick="switchTab('assistant')"><i data-lucide="bot"></i> AI Assistant</button>
-                    <button class="nav-item" onclick="switchTab('projects')"><i data-lucide="folder"></i> Saved Projects</button>
-                    
-                    <div class="menu-label">13 AI Categories</div>
-                    <div id="sidebar-categories-list">
-                        <!-- Dynamic Sidebar Nav Items -->
+                    <button type="button" class="nav-item active" data-nav="overview" onclick="switchTab('overview')">
+                        <span class="nav-item-left"><i data-lucide="layout-dashboard"></i><span>Overview</span></span>
+                    </button>
+                    <button type="button" class="nav-item" data-nav="assistant" onclick="switchTab('assistant')">
+                        <span class="nav-item-left"><i data-lucide="bot"></i><span>AI Assistant</span></span>
+                    </button>
+                    <button type="button" class="nav-item" data-nav="projects" onclick="switchTab('projects')">
+                        <span class="nav-item-left"><i data-lucide="folder"></i><span>Saved Projects</span></span>
+                        <span class="demo-tag" id="sidebar-saved-badge">0</span>
+                    </button>
+
+                    <div id="sidebar-recent-section" style="display:none;">
+                        <div class="menu-label">Recently Used</div>
+                        <div id="sidebar-recent-list"></div>
                     </div>
 
+                    <div id="sidebar-fav-section" style="display:none;">
+                        <div class="menu-label">Favourites</div>
+                        <div id="sidebar-fav-list"></div>
+                    </div>
+
+                    <div class="menu-label">13 AI Workspaces</div>
+                    <div id="sidebar-categories-list"></div>
+
                     <div class="menu-label">Account &amp; System</div>
-                    <button class="nav-item" onclick="switchTab('settings')"><i data-lucide="settings"></i> Workspace Settings</button>
+                    <button type="button" class="nav-item" data-nav="settings" onclick="switchTab('settings')">
+                        <span class="nav-item-left"><i data-lucide="settings"></i><span>Settings</span></span>
+                    </button>
                 </div>
             </aside>
 
-            <!-- Main Wrapper -->
-            <main class="main-wrapper">
-                <!-- Topbar -->
+            <!-- Main Content Area -->
+            <div class="main-wrapper">
                 <header class="topbar">
-                    <div style="display: flex; align-items: center; gap: 0.75rem;">
-                        <button class="btn btn-secondary btn-sm btn-icon" onclick="toggleMobileSidebar()"><i data-lucide="menu"></i></button>
+                    <div style="display: flex; align-items: center; gap: 0.65rem; flex: 1; min-width: 0;">
+                        <button type="button" class="btn btn-secondary btn-sm btn-icon" onclick="toggleMobileSidebar()" aria-label="Toggle navigation menu">
+                            <i data-lucide="menu"></i>
+                        </button>
                         <div class="topbar-search">
-                            <i data-lucide="search"></i>
-                            <input type="text" class="form-control" placeholder="Search AI tools or saved items..." id="global-search-input" oninput="handleGlobalSearch(this.value)">
+                            <i data-lucide="search" style="position:absolute; left:0.75rem; top:50%; transform:translateY(-50%); width:15px; color:var(--text-muted); pointer-events:none;"></i>
+                            <label for="global-search-input" class="sr-only" style="position:absolute; width:1px; height:1px; overflow:hidden;">Search tools and saved projects</label>
+                            <input type="search" class="form-control" id="global-search-input" placeholder="Search 13 tools or saved items..." oninput="handleGlobalSearch(this.value)" onfocus="handleGlobalSearch(this.value)" autocomplete="off">
+                            <div class="search-dropdown" id="global-search-dropdown" role="region" aria-label="Search results"></div>
                         </div>
                     </div>
+
                     <div class="topbar-actions">
-                        <button class="btn btn-secondary btn-sm" onclick="showLanding()"><i data-lucide="external-link"></i> Landing Page</button>
-                        <button class="btn btn-secondary btn-icon" onclick="toggleTheme()"><i data-lucide="sun" class="theme-icon"></i></button>
-                        <div style="width: 32px; height: 32px; border-radius: 50%; background: var(--accent-primary); color: #FFF; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 0.8rem; cursor: pointer;" onclick="switchTab('settings')">OA</div>
+                        <span class="demo-tag">Local Demo Mode</span>
+                        <button type="button" class="btn btn-secondary btn-sm" onclick="showLanding()">
+                            <i data-lucide="home"></i><span>Landing</span>
+                        </button>
+                        <button type="button" class="btn btn-secondary btn-icon" onclick="toggleTheme()" aria-label="Toggle color theme">
+                            <i data-lucide="sun" class="theme-icon"></i>
+                        </button>
+                        <button type="button" class="btn btn-primary btn-sm" onclick="switchTab('settings')" id="topbar-user-pill">Operator</button>
                     </div>
                 </header>
 
-                <!-- Content Scroll Area -->
-                <div class="content-area">
-
-                    <!-- VIEW: DASHBOARD OVERVIEW -->
-                    <div id="view-overview" class="workspace-view active">
-                        <div style="margin-bottom: 1.75rem;">
-                            <h1 style="font-size: 1.5rem; font-weight: 800;">Welcome back, Operator</h1>
-                            <p style="color: var(--text-secondary); font-size: 0.875rem;">Select an AI workspace below or query the AI assistant to start your workflow.</p>
+                <main class="content-area" id="dashboard-main">
+                    <!-- OVERVIEW -->
+                    <section id="view-overview" class="workspace-view active" aria-label="Dashboard overview">
+                        <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:1rem; flex-wrap:wrap; margin-bottom:1.35rem;">
+                            <div>
+                                <h1 style="font-size: 1.55rem; font-weight: 800;">Welcome back, <span id="welcome-user-name">Operator</span></h1>
+                                <p style="color: var(--text-secondary); font-size: 0.88rem;">Quick start: filter or search the 13 specialized workspaces, reuse a favourite tool, or open Saved Projects.</p>
+                            </div>
+                            <button type="button" class="btn btn-secondary btn-sm" onclick="openOnboardingModal()">
+                                <i data-lucide="help-circle"></i><span>How It Works</span>
+                            </button>
                         </div>
 
                         <div class="dash-grid">
                             <div class="stat-card">
-                                <span style="font-size: 0.75rem; color: var(--text-muted); text-transform: uppercase; font-weight: 700;">Active AI Tools</span>
-                                <div style="font-size: 1.75rem; font-weight: 800; margin-top: 0.25rem;">13 Workspaces</div>
+                                <span style="font-size: 0.74rem; color: var(--text-muted); text-transform: uppercase; font-weight: 700;">AI Workspaces</span>
+                                <div style="font-size: 1.65rem; font-weight: 800; margin-top: 0.25rem;">13 Tools</div>
                             </div>
                             <div class="stat-card">
-                                <span style="font-size: 0.75rem; color: var(--text-muted); text-transform: uppercase; font-weight: 700;">Saved Projects</span>
-                                <div style="font-size: 1.75rem; font-weight: 800; margin-top: 0.25rem;" id="stat-saved-count">0 Items</div>
+                                <span style="font-size: 0.74rem; color: var(--text-muted); text-transform: uppercase; font-weight: 700;">Saved Projects</span>
+                                <div style="font-size: 1.65rem; font-weight: 800; margin-top: 0.25rem;" id="stat-saved-count">0 Items</div>
                             </div>
                             <div class="stat-card">
-                                <span style="font-size: 0.75rem; color: var(--text-muted); text-transform: uppercase; font-weight: 700;">System Status</span>
-                                <div style="font-size: 1rem; font-weight: 700; margin-top: 0.5rem; color: var(--success); display: flex; align-items: center; gap: 0.35rem;">
-                                    <span style="width: 8px; height: 8px; border-radius: 50%; background: var(--success);"></span> Operational
+                                <span style="font-size: 0.74rem; color: var(--text-muted); text-transform: uppercase; font-weight: 700;">Favourites</span>
+                                <div style="font-size: 1.65rem; font-weight: 800; margin-top: 0.25rem;" id="stat-fav-count">0 Tools</div>
+                            </div>
+                            <div class="stat-card">
+                                <span style="font-size: 0.74rem; color: var(--text-muted); text-transform: uppercase; font-weight: 700;">Engine Mode</span>
+                                <div style="font-size: 1rem; font-weight: 700; margin-top: 0.45rem; color: var(--success); display: flex; align-items: center; gap: 0.4rem;">
+                                    <span style="width: 8px; height: 8px; border-radius: 50%; background: var(--success);"></span>
+                                    <span>Local Demo Ready</span>
                                 </div>
                             </div>
                         </div>
 
-                        <h3 style="font-size: 1.1rem; margin-bottom: 1rem;">AI Workspaces Catalog</h3>
-                        <div class="categories-grid" id="dash-categories-grid">
-                            <!-- Rendered Dynamically -->
+                        <!-- Tool Discovery Controls -->
+                        <div class="filter-bar">
+                            <label for="catalog-search" class="sr-only" style="position:absolute; width:1px; height:1px; overflow:hidden;">Filter workspaces</label>
+                            <input type="search" class="form-control" id="catalog-search" style="max-width:260px;" placeholder="Filter tools by name or task..." oninput="renderDashboardCatalog()">
+                            <select class="form-select" id="catalog-filter-mode" style="max-width:190px;" onchange="renderDashboardCatalog()">
+                                <option value="all">All 13 Workspaces</option>
+                                <option value="fav">Favourites Only</option>
+                                <option value="recent">Recently Used</option>
+                            </select>
                         </div>
-                    </div>
 
-                    <!-- VIEW: AI CHAT ASSISTANT -->
-                    <div id="view-assistant" class="workspace-view">
-                        <div class="chat-container">
-                            <div style="padding-bottom: 1rem; border-bottom: 1px solid var(--border-color); display: flex; justify-content: space-between; align-items: center;">
+                        <div class="categories-grid" id="dash-categories-grid"></div>
+                    </section>
+
+                    <!-- AI ASSISTANT -->
+                    <section id="view-assistant" class="workspace-view" aria-label="Unified AI assistant">
+                        <div class="panel-card chat-container">
+                            <div style="padding-bottom: 0.85rem; border-bottom: 1px solid var(--border-color); display: flex; justify-content: space-between; align-items: center; gap: 0.75rem; flex-wrap: wrap;">
                                 <div>
-                                    <h2 style="font-size: 1.25rem; font-weight: 700;">Omnexa Unified AI Assistant</h2>
-                                    <p style="font-size: 0.8rem; color: var(--text-secondary);">Ask any question or request content across writing, code, and strategy.</p>
+                                    <div style="display:flex; align-items:center; gap:0.5rem; flex-wrap:wrap;">
+                                        <h2 style="font-size: 1.2rem; font-weight: 700;">Omnexa Unified Assistant</h2>
+                                        <span class="demo-tag">Local Demo Logic</span>
+                                    </div>
+                                    <p style="font-size: 0.8rem; color: var(--text-secondary);">Context-aware sample responses—not connected to a live external LLM API.</p>
                                 </div>
-                                <button class="btn btn-secondary btn-sm" onclick="clearChat()"><i data-lucide="trash-2"></i> Clear Chat</button>
+                                <button type="button" class="btn btn-secondary btn-sm" onclick="clearChat()">
+                                    <i data-lucide="trash-2"></i><span>Clear Chat</span>
+                                </button>
                             </div>
-                            <div class="chat-messages" id="chat-messages-box">
-                                <div class="message-bubble message-ai">
-                                    Hello! I am your unified Omnexa AI Assistant. How can I help you streamline your workflow today?
-                                </div>
+
+                            <div class="chip-group" style="margin-top:0.75rem; margin-bottom:0.25rem;">
+                                <button type="button" class="suggestion-chip" onclick="useAssistantPrompt('Draft a concise product launch checklist')">Launch checklist</button>
+                                <button type="button" class="suggestion-chip" onclick="useAssistantPrompt('Write a clean debounce utility in JavaScript')">JS debounce snippet</button>
+                                <button type="button" class="suggestion-chip" onclick="useAssistantPrompt('Summarize key KPIs for a SaaS weekly review')">KPI summary template</button>
                             </div>
-                            <div style="padding-top: 1rem; display: flex; gap: 0.5rem;">
-                                <input type="text" class="form-control" id="chat-input" placeholder="Type your message or request..." onkeydown="if(event.key==='Enter') sendChatMessage()">
-                                <button class="btn btn-primary" onclick="sendChatMessage()"><i data-lucide="send"></i></button>
+
+                            <div class="chat-messages" id="chat-messages-box" aria-live="polite"></div>
+
+                            <div style="padding-top: 0.75rem; border-top: 1px solid var(--border-color); display: flex; gap: 0.5rem;">
+                                <label for="chat-input" style="position:absolute; width:1px; height:1px; overflow:hidden;">Message assistant</label>
+                                <input type="text" class="form-control" id="chat-input" placeholder="Ask a question or request a sample draft..." onkeydown="if(event.key==='Enter') sendChatMessage()">
+                                <button type="button" class="btn btn-primary" onclick="sendChatMessage()">
+                                    <i data-lucide="send"></i><span>Send</span>
+                                </button>
                             </div>
                         </div>
-                    </div>
+                    </section>
 
-                    <!-- VIEW: SAVED PROJECTS -->
-                    <div id="view-projects" class="workspace-view">
-                        <h2 style="font-size: 1.25rem; margin-bottom: 1rem;">Saved Items &amp; History</h2>
-                        <div id="saved-items-list" style="display: flex; flex-direction: column; gap: 0.75rem;">
-                            <!-- Rendered Dynamically -->
-                        </div>
-                    </div>
-
-                    <!-- VIEW: SETTINGS -->
-                    <div id="view-settings" class="workspace-view">
-                        <h2 style="font-size: 1.25rem; margin-bottom: 1.5rem;">Workspace Settings</h2>
-                        <div class="panel-card" style="max-width: 600px;">
-                            <div class="form-group">
-                                <label class="form-label">User Persona Name</label>
-                                <input type="text" class="form-control" value="Operator Mode" id="setting-user-name">
+                    <!-- SAVED PROJECTS -->
+                    <section id="view-projects" class="workspace-view" aria-label="Saved projects and history">
+                        <div style="display:flex; justify-content:space-between; align-items:center; gap:0.75rem; flex-wrap:wrap; margin-bottom:1.1rem;">
+                            <div>
+                                <h2 style="font-size: 1.3rem; font-weight: 800;">Saved Projects &amp; History</h2>
+                                <p style="font-size: 0.84rem; color: var(--text-secondary);">Manage, rename, reload prompts, export, or delete saved outputs stored in your browser.</p>
                             </div>
-                            <div class="form-group">
-                                <label class="form-label">Theme Mode Preference</label>
-                                <select class="form-select" onchange="setTheme(this.value)" id="setting-theme-select">
-                                    <option value="dark">Dark Theme (Default)</option>
-                                    <option value="light">Light Theme</option>
-                                </select>
-                            </div>
-                            <div style="margin-top: 1.5rem; display: flex; gap: 1rem;">
-                                <button class="btn btn-primary" onclick="saveSettings()">Save Preferences</button>
-                                <button class="btn btn-secondary" onclick="clearAllData()">Clear Local Storage Data</button>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- DYNAMIC 13 CATEGORY WORKSPACE VIEWS -->
-                    <div id="dynamic-tool-workspaces"></div>
-
-                </div>
-            </main>
-        </div>
-    </div>
-
-    <!-- JAVASCRIPT LOGIC -->
-    <script>
-        // Data Registry for 13 AI Categories with Smart Suggestions
-        const CATEGORIES = [
-            { id: 'writeflow', name: 'WriteFlow AI', icon: 'pen-tool', desc: 'Content creation, blog posts, and marketing copy suite.', suggestions: ['High-converting cold outreach email', 'SaaS product launch announcement', 'SEO blog article outline', 'Persuasive ad copy headline'] },
-            { id: 'careerly', name: 'Careerly AI', icon: 'briefcase', desc: 'Resume builder, cover letters, and interview prep assistant.', suggestions: ['Senior Frontend Developer cover letter', 'Product Manager resume summary', 'Technical interview prep Q&A', 'LinkedIn profile bio'] },
-            { id: 'siteforge', name: 'SiteForge AI', icon: 'globe', desc: 'Website planning, landing page briefs, and structural copy.', suggestions: ['Digital Agency landing page brief', 'E-commerce hero section copy', 'SaaS features section matrix', 'Portfolio website layout'] },
-            { id: 'clipora', name: 'Clipora AI', icon: 'video', desc: 'Video scripts for YouTube, TikTok, and Reels with hooks.', suggestions: ['Viral TikTok product review hook', '10-minute YouTube video outline', 'Instagram Reel tutorial script', 'Short YouTube Shorts script'] },
-            { id: 'finora', name: 'Finora AI', icon: 'pie-chart', desc: 'Financial planning, budget modeling, and expense analysis.', suggestions: ['50/30/20 Monthly budget model', 'SaaS startup runway forecast', 'Freelance tax savings breakdown', 'Investment ROI calculator'] },
-            { id: 'studypilot', name: 'StudyPilot AI', icon: 'book-open', desc: 'Study notes summarizer, quiz builder, and flashcard generator.', suggestions: ['Computer Science study summary', 'JavaScript practice quiz', 'Biology exam flashcards', 'Essay outline on AI ethics'] },
-            { id: 'supportly', name: 'Supportly AI', icon: 'message-square', desc: 'Customer support response builder and ticket management.', suggestions: ['Polite refund request reply', 'Feature request follow-up email', 'Technical bug troubleshooting', 'Billing inquiry resolution'] },
-            { id: 'socialpilot', name: 'SocialPilot AI', icon: 'share-2', desc: 'Social media captions, hashtags, and post calendar planner.', suggestions: ['7-day LinkedIn post thread', 'Instagram hashtag strategy', 'Twitter/X product launch thread', 'Facebook engagement post'] },
-            { id: 'estateiq', name: 'EstateIQ AI', icon: 'home', desc: 'Property listings, investment ROI, and lead descriptions.', suggestions: ['Luxury penthouse listing description', 'Commercial real estate pitch', 'Rental yield analysis summary', 'First-time homebuyer guide'] },
-            { id: 'meetmind', name: 'MeetMind AI', icon: 'calendar', desc: 'Meeting summary generator, agendas, and action items.', suggestions: ['Product sprint meeting agenda', 'Client onboarding call summary', 'Quarterly sales review notes', 'Brainstorming session action items'] },
-            { id: 'pixelmind', name: 'PixelMind AI', icon: 'image', desc: 'Midjourney/DALL-E prompt builder and visual concept briefs.', suggestions: ['Cyberpunk glassmorphic UI layout', 'Photorealistic luxury watch render', 'Minimalist vector logo concept', '3D neon isometric cityscape'] },
-            { id: 'codepilot', name: 'CodePilot AI', icon: 'code', desc: 'Code generator, snippet explanation, and debug assistant.', suggestions: ['Refactor Python function for speed', 'Clean JavaScript async/await fetch', 'SQL query with JOINs and GROUP BY', 'Fix React useEffect state bug'] },
-            { id: 'insightly', name: 'Insightly AI', icon: 'bar-chart-3', desc: 'Data analytics assistant, report summaries, and metric insights.', suggestions: ['Monthly sales conversion report', 'User retention metrics analysis', 'Google Analytics traffic breakdown', 'Customer churn rate insights'] }
-        ];
-
-        // State Management
-        let appState = {
-            theme: localStorage.getItem('omnexa_theme') || 'dark',
-            savedItems: JSON.parse(localStorage.getItem('omnexa_saved') || '[]'),
-            chatHistory: JSON.parse(localStorage.getItem('omnexa_chat') || '[]')
-        };
-
-        // DOM Initialization
-        document.addEventListener('DOMContentLoaded', () => {
-            initTheme();
-            renderLandingCategories();
-            renderSidebarNav();
-            renderDashboardCategories();
-            renderToolWorkspaces();
-            renderSavedProjects();
-            lucide.createIcons();
-        });
-
-        // Real-Time Savings Calculator Update
-        function updateCalculator(hours) {
-            document.getElementById('hours-val').innerText = `${hours} Hours`;
-            const savedHours = (hours * 0.75).toFixed(1);
-            const savedMoney = (hours * 0.75 * 25 * 4).toLocaleString();
-            document.getElementById('saved-hours').innerText = `${savedHours} hrs`;
-            document.getElementById('saved-money').innerText = `$${savedMoney}`;
-        }
-
-        // Apply Suggestion Chip Click
-        function applyChip(catId, value) {
-            const el = document.getElementById(`${catId}-prompt`);
-            if (el) el.value = value;
-        }
-
-        // One-Click Prompt Optimizer ("Enhance Prompt ✨")
-        function enhancePrompt(catId) {
-            const el = document.getElementById(`${catId}-prompt`);
-            if (!el) return;
-            const text = el.value.trim();
-            if (!text) {
-                showToast('Type a short idea first to enhance!');
-                return;
-            }
-            el.value = `Act as an expert level engineer. Provide a detailed, high-performance, structured solution for: "${text}". Ensure clean execution and step-by-step clarity.`;
-            showToast('Prompt enhanced with magic wand! ✨');
-        }
-
-        // Theme Engine
-        function initTheme() {
-            document.documentElement.setAttribute('data-theme', appState.theme);
-            const select = document.getElementById('setting-theme-select');
-            if (select) select.value = appState.theme;
-            updateThemeIcons();
-        }
-
-        function toggleTheme() {
-            appState.theme = appState.theme === 'dark' ? 'light' : 'dark';
-            localStorage.setItem('omnexa_theme', appState.theme);
-            document.documentElement.setAttribute('data-theme', appState.theme);
-            updateThemeIcons();
-            showToast(`Switched to ${appState.theme} mode`);
-        }
-
-        function setTheme(theme) {
-            appState.theme = theme;
-            localStorage.setItem('omnexa_theme', appState.theme);
-            document.documentElement.setAttribute('data-theme', appState.theme);
-            updateThemeIcons();
-        }
-
-        function updateThemeIcons() {
-            document.querySelectorAll('.theme-icon').forEach(icon => {
-                icon.setAttribute('data-lucide', appState.theme === 'dark' ? 'sun' : 'moon');
-            });
-            lucide.createIcons();
-        }
-
-        // Toast Notification System
-        function showToast(message) {
-            const container = document.getElementById('toast-container');
-            const toast = document.createElement('div');
-            toast.className = 'toast';
-            toast.innerHTML = `<i data-lucide="check-circle" style="color:var(--accent-primary); width:18px;"></i> <span>${message}</span>`;
-            container.appendChild(toast);
-            lucide.createIcons();
-            setTimeout(() => {
-                toast.style.opacity = '0';
-                toast.style.transform = 'translateX(100%)';
-                setTimeout(() => toast.remove(), 300);
-            }, 3000);
-        }
-
-        // View Navigation Engine
-        function showLanding() {
-            document.getElementById('public-landing').style.display = 'block';
-            document.getElementById('app-dashboard').style.display = 'none';
-            window.scrollTo(0, 0);
-        }
-
-        function launchApp(viewId = 'overview') {
-            document.getElementById('public-landing').style.display = 'none';
-            document.getElementById('app-dashboard').style.display = 'block';
-            switchTab(viewId);
-        }
-
-        function switchTab(tabId) {
-            document.querySelectorAll('.workspace-view').forEach(v => v.classList.remove('active'));
-            document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
-
-            const targetView = document.getElementById(`view-${tabId}`);
-            if (targetView) targetView.classList.add('active');
-
-            const navBtn = document.querySelector(`.nav-item[onclick*="${tabId}"]`);
-            if (navBtn) navBtn.classList.add('active');
-
-            if (window.innerWidth <= 768) {
-                document.getElementById('app-sidebar').classList.remove('mobile-open');
-            }
-            window.scrollTo(0, 0);
-        }
-
-        function toggleMobileSidebar() {
-            document.getElementById('app-sidebar').classList.toggle('mobile-open');
-        }
-
-        // FAQ Toggle Component
-        function toggleFaq(element) {
-            element.classList.toggle('active');
-        }
-
-        // Render Components
-        function renderLandingCategories() {
-            const grid = document.getElementById('landing-categories-grid');
-            grid.innerHTML = CATEGORIES.map(cat => `
-                <div class="cat-card" onclick="launchApp('${cat.id}')">
-                    <div>
-                        <div class="cat-icon"><i data-lucide="${cat.icon}"></i></div>
-                        <h3 style="font-size: 1.1rem; font-weight: 700; margin-bottom: 0.5rem;">${cat.name}</h3>
-                        <p style="font-size: 0.85rem; color: var(--text-secondary);">${cat.desc}</p>
-                    </div>
-                    <div style="margin-top: 1.25rem; font-size: 0.8rem; font-weight: 600; color: var(--accent-primary); display: flex; align-items: center; gap: 0.25rem;">
-                        Open Workspace <i data-lucide="chevron-right" style="width: 14px;"></i>
-                    </div>
-                </div>
-            `).join('');
-        }
-
-        function renderSidebarNav() {
-            const container = document.getElementById('sidebar-categories-list');
-            container.innerHTML = CATEGORIES.map(cat => `
-                <button class="nav-item" onclick="switchTab('${cat.id}')">
-                    <i data-lucide="${cat.icon}"></i> ${cat.name}
-                </button>
-            `).join('');
-        }
-
-        function renderDashboardCategories() {
-            const grid = document.getElementById('dash-categories-grid');
-            grid.innerHTML = CATEGORIES.map(cat => `
-                <div class="cat-card" onclick="switchTab('${cat.id}')">
-                    <div>
-                        <div class="cat-icon"><i data-lucide="${cat.icon}"></i></div>
-                        <h3 style="font-size: 1rem; font-weight: 700; margin-bottom: 0.35rem;">${cat.name}</h3>
-                        <p style="font-size: 0.8rem; color: var(--text-secondary);">${cat.desc}</p>
-                    </div>
-                </div>
-            `).join('');
-        }
-
-        // Render All 13 Tool Workspaces Dynamically
-        function renderToolWorkspaces() {
-            const container = document.getElementById('dynamic-tool-workspaces');
-            container.innerHTML = CATEGORIES.map(cat => getToolWorkspaceHTML(cat)).join('');
-        }
-
-        function getToolWorkspaceHTML(cat) {
-            const chipsHTML = cat.suggestions.map(s => `
-                <span class="suggestion-chip" onclick="applyChip('${cat.id}', '${s.replace(/'/g, "\\'")}')">${s}</span>
-            `).join('');
-
-            return `
-                <div id="view-${cat.id}" class="workspace-view">
-                    <div style="margin-bottom: 1.5rem;">
-                        <span class="badge"><i data-lucide="${cat.icon}"></i> Specialized AI Tool</span>
-                        <h1 style="font-size: 1.5rem; font-weight: 800; margin-top: 0.25rem;">${cat.name}</h1>
-                        <p style="color: var(--text-secondary); font-size: 0.875rem;">${cat.desc}</p>
-                    </div>
-
-                    <div class="tool-layout">
-                        <!-- Input Control Panel -->
-                        <div class="panel-card">
-                            <h3 style="font-size: 1rem; margin-bottom: 0.75rem; font-weight: 700;">Parameters &amp; Context</h3>
-                            
-                            <label class="form-label" style="margin-bottom: 0.25rem;">Click a pre-built suggestion chip:</label>
-                            <div class="chip-group">${chipsHTML}</div>
-
-                            <div class="form-group">
-                                <div style="display: flex; justify-content: space-between; align-items: center;">
-                                    <label class="form-label">Or type custom requirements:</label>
-                                    <button class="btn btn-secondary btn-sm" onclick="enhancePrompt('${cat.id}')" style="font-size: 0.75rem; padding: 0.2rem 0.5rem;">Enhance Prompt ✨</button>
-                                </div>
-                                <textarea class="form-control" id="${cat.id}-prompt" placeholder="Describe what you need generated in detail..."></textarea>
-                            </div>
-
-                            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
-                                <div class="form-group">
-                                    <label class="form-label">AI Engine Model</label>
-                                    <select class="form-select" id="${cat.id}-model">
-                                        <option value="Omnexa Core v4.5">Omnexa Core v4.5</option>
-                                        <option value="Ultra Code Engine">Ultra Code Engine</option>
-                                        <option value="Vision Studio v2">Vision Studio v2</option>
-                                    </select>
-                                </div>
-                                <div class="form-group">
-                                    <label class="form-label">Tone &amp; Style</label>
-                                    <select class="form-select" id="${cat.id}-tone">
-                                        <option value="Professional & Direct">Professional &amp; Direct</option>
-                                        <option value="Creative & Bold">Creative &amp; Bold</option>
-                                        <option value="Technical & Precise">Technical &amp; Precise</option>
-                                        <option value="Casual & Engaging">Casual &amp; Engaging</option>
-                                    </select>
-                                </div>
-                            </div>
-                            <button class="btn btn-primary" style="width: 100%; margin-top: 0.5rem;" onclick="generateToolOutput('${cat.id}')">
-                                <i data-lucide="sparkles"></i> Generate ${cat.name} Output
+                            <button type="button" class="btn btn-danger btn-sm" onclick="promptClearSavedProjects()">
+                                <i data-lucide="trash-2"></i><span>Clear Saved Items</span>
                             </button>
                         </div>
 
-                        <!-- Output Panel -->
-                        <div class="panel-card">
-                            <h3 style="font-size: 1rem; margin-bottom: 1rem; font-weight: 700;">Generated Workspace Output</h3>
-                            <div class="output-box ${cat.id === 'codepilot' ? 'code-mode' : ''}" id="${cat.id}-output">
-                                Click "Generate ${cat.name} Output" to run the local AI model response simulation.
+                        <div class="filter-bar">
+                            <input type="search" class="form-control" id="saved-search-input" style="max-width:280px;" placeholder="Search saved projects..." oninput="renderSavedProjects()">
+                            <select class="form-select" id="saved-tool-filter" style="max-width:210px;" onchange="renderSavedProjects()">
+                                <option value="all">All Tools</option>
+                            </select>
+                        </div>
+
+                        <div id="saved-items-list" style="display: flex; flex-direction: column; gap: 0.75rem;"></div>
+                    </section>
+
+                    <!-- SETTINGS -->
+                    <section id="view-settings" class="workspace-view" aria-label="Workspace settings">
+                        <h2 style="font-size: 1.3rem; font-weight: 800; margin-bottom: 1.1rem;">Workspace Settings</h2>
+                        <div class="panel-card" style="max-width: 620px;">
+                            <div class="form-group">
+                                <label class="form-label" for="setting-user-name">Display Name</label>
+                                <input type="text" class="form-control" id="setting-user-name" placeholder="Operator">
                             </div>
-                            <div class="output-toolbar">
-                                <button class="btn btn-secondary btn-sm" onclick="copyOutput('${cat.id}-output')"><i data-lucide="copy"></i> Copy Output</button>
-                                <button class="btn btn-secondary btn-sm" onclick="saveToolProject('${cat.id}')"><i data-lucide="bookmark"></i> Save to Project</button>
+                            <div class="form-group">
+                                <label class="form-label" for="setting-theme-select">Theme Preference</label>
+                                <select class="form-select" id="setting-theme-select" onchange="setTheme(this.value)">
+                                    <option value="dark">Midnight Dark</option>
+                                    <option value="light">Soft Light</option>
+                                </select>
+                            </div>
+                            <div style="margin-top: 1.25rem; display: flex; gap: 0.75rem; flex-wrap: wrap;">
+                                <button type="button" class="btn btn-primary" onclick="saveSettings()">Save Preferences</button>
+                                <button type="button" class="btn btn-danger" onclick="clearAllData()">Clear Local Storage Data</button>
                             </div>
                         </div>
-                    </div>
-                </div>
-            `;
-        }
+                    </section>
 
-        // Logic Engine for AI Generation
-        function generateToolOutput(catId) {
-            const prompt = document.getElementById(`${catId}-prompt`).value.trim();
-            const tone = document.getElementById(`${catId}-tone`).value;
-            const model = document.getElementById(`${catId}-model`).value;
-            const outputBox = document.getElementById(`${catId}-output`);
+                    <!-- 13 DYNAMIC CATEGORY WORKSPACES -->
+                    <div id="dynamic-tool-workspaces"></div>
+                </main>
+            </div>
+        </div>
+    </div>
 
-            outputBox.innerText = `[${model.toUpperCase()}] Synthesizing context...\nTone: ${tone}\n\nGenerating output...`;
+    <script>
+        (function () {
+            "use strict";
 
-            setTimeout(() => {
-                const response = getSimulatedResponse(catId, prompt || 'Standard strategic request', tone, model);
-                outputBox.innerText = response;
-                showToast(`Generated output for ${catId.toUpperCase()} AI`);
-            }, 600);
-        }
-
-        function getSimulatedResponse(catId, prompt, tone, model) {
-            const time = new Date().toLocaleDateString();
-            switch (catId) {
-                case 'writeflow':
-                    return `### WRITEFLOW AI SYNTHESIS (${tone})\nEngine: ${model}\nSubject: ${prompt}\n\n1. Executive Pitch:\n"Elevate your operational efficiency with Omnexa AI. Designed to convert complex ideas into actionable workflows seamlessly."\n\n2. Key Value Messaging Points:\n- Unified multi-tool suite eliminates context switching.\n- High-velocity AI output structured for immediate deployment.\n- Data privacy prioritized through local storage logic.`;
-
-                case 'careerly':
-                    return `### CAREERLY AI SUMMARY & COVER PROFILE\nPosition Target: ${prompt}\nTone Setting: ${tone}\n\nPROFESSIONAL SUMMARY:\nDriven and results-oriented specialist with proven expertise in implementing high-impact solutions. Adept at turning high-level goals into structured technical deliverables.\n\nRECOMMENDED CORE COMPETENCIES:\n- Strategic Workflow Optimization\n- Technical Project Execution\n- Cross-functional Team Integration`;
-
-                case 'siteforge':
-                    return `### SITEFORGE ARCHITECTURE BRIEF\nProject Brief: ${prompt}\n\nRECOMMENDED LANDING PAGE STRUCTURE:\n1. Hero Section: Bold Value Proposition + Primary CTA Button\n2. Social Proof / Metrics Ribbon: 3 Column statistics callout\n3. Interactive Feature Matrix: Tabs highlighting core workflows\n4. Pricing Tier Breakdown: Flexible card grid\n5. Footer: Compliance & Navigation tree`;
-
-                case 'clipora':
-                    return `### CLIPORA SCRIPT GENERATOR\nTopic: ${prompt}\n\n[HOOK 0:00-0:03]: "Stop wasting 5 hours a day switching between fragmented tools..."\n[BODY 0:04-0:30]: Explain how bringing copy, code, and analytics into one workspace changes productivity.\n[CTA 0:31-0:45]: "Try Omnexa AI today and launch your next project in record time."`;
-
-                case 'finora':
-                    return `### FINORA FINANCIAL SUMMARY & BUDGET MODEL\nModel Basis: ${prompt}\n\nESTIMATED MONTHLY ALLOCATION:\n- Core Operations: 45%\n- Marketing & Acquisition: 25%\n- Reserves & Emergency Fund: 20%\n- Tool Subscriptions: 10%\n\n[NOTE: Demo model based on standard 50/30/20 budget framework]`;
-
-                case 'codepilot':
-                    return `// CODEPILOT GENERATED SNIPPET (${model})\n// Subject: ${prompt}\n// Mode: ${tone}\n\nfunction processWorkflow(inputData) {\n    if (!inputData) throw new Error("Invalid input vector");\n    \n    const optimizedOutput = inputData.map(item => ({\n        id: item.id,\n        status: 'PROCESSED',\n        timestamp: '${time}'\n    }));\n    \n    return optimizedOutput;\n}`;
-
-                case 'insightly':
-                    return `### INSIGHTLY DATA REPORT SUMMARY\nDataset Query: ${prompt}\n\nMETRIC HIGHLIGHTS:\n- Total Pipeline Conversion: +18.4% YoY\n- Customer Retention Rate: 94.2%\n- Primary Growth Driver: Automated Workflow Adoption\n\nRECOMMENDED ACTION: Double down on high-performing product channels.`;
-
-                default:
-                    return `### ${catId.toUpperCase()} AI WORKSPACE RESPONSE\nEngine Model: ${model}\nQuery Prompt: "${prompt}"\nTone Profile: ${tone}\n\n[STATUS OK] Omnexa AI successfully structured your request. Content is ready for copy or project archiving.`;
-            }
-        }
-
-        // Copy & Storage Actions
-        function copyOutput(elementId) {
-            const text = document.getElementById(elementId).innerText;
-            navigator.clipboard.writeText(text).then(() => {
-                showToast('Copied output to clipboard!');
-            });
-        }
-
-        function saveToolProject(catId) {
-            const text = document.getElementById(`${catId}-output`).innerText;
-            const newItem = {
-                id: Date.now(),
-                catId: catId,
-                title: `${catId.toUpperCase()} Output - ${new Date().toLocaleTimeString()}`,
-                content: text
+            const STORAGE_KEYS = {
+                theme: "omnexa_theme_v2",
+                userName: "omnexa_username_v2",
+                saved: "omnexa_saved_v2",
+                chat: "omnexa_chat_v2",
+                favs: "omnexa_favs_v2",
+                recent: "omnexa_recent_v2"
             };
-            appState.savedItems.unshift(newItem);
-            localStorage.setItem('omnexa_saved', JSON.stringify(appState.savedItems));
-            renderSavedProjects();
-            showToast('Saved item to Projects');
-        }
 
-        function renderSavedProjects() {
-            const list = document.getElementById('saved-items-list');
-            const countEl = document.getElementById('stat-saved-count');
-            if (countEl) countEl.innerText = `${appState.savedItems.length} Items`;
+            const CATEGORIES = [
+                {
+                    id: "writeflow",
+                    name: "WriteFlow AI",
+                    icon: "pen-tool",
+                    desc: "Structured marketing copy, articles, and outreach drafts.",
+                    field1Label: "Content Format",
+                    field1Options: ["Blog Outline", "Cold Outreach Email", "Product Launch Brief", "Executive Summary"],
+                    field2Label: "Target Audience & Tone",
+                    field2Options: ["B2B Founders · Clear", "Developers · Direct", "General Readers · Warm", "Stakeholders · Formal"],
+                    isCode: false,
+                    suggestions: ["SaaS onboarding email sequence", "API documentation intro article", "Product release announcement", "Value proposition comparison draft"]
+                },
+                {
+                    id: "careerly",
+                    name: "Careerly AI",
+                    icon: "briefcase",
+                    desc: "Role-targeted summaries, cover letters, and interview prep.",
+                    field1Label: "Career Deliverable",
+                    field1Options: ["Resume Summary", "Cover Letter Draft", "Interview Prep Guide", "Role Positioning Notes"],
+                    field2Label: "Experience Level",
+                    field2Options: ["Junior / Entry", "Mid-Level Specialist", "Senior / Lead", "Staff / Principal"],
+                    isCode: false,
+                    suggestions: ["Frontend Engineer role positioning", "Product Analyst interview prep", "Engineering manager cover draft", "Portfolio project highlight bullets"]
+                },
+                {
+                    id: "siteforge",
+                    name: "SiteForge AI",
+                    icon: "globe",
+                    desc: "Landing page blueprints, section hierarchy, and UX copy.",
+                    field1Label: "Page Blueprint",
+                    field1Options: ["SaaS Landing Page", "Developer Portfolio", "Docs Hub Structure", "Pricing & FAQ Flow"],
+                    field2Label: "Primary Conversion Goal",
+                    field2Options: ["Workspace Sign-Up", "Demo / Inquiry", "GitHub / Repo Stars", "Newsletter / Waitlist"],
+                    isCode: false,
+                    suggestions: ["Developer tool landing page outline", "Clean SaaS pricing section copy", "Interactive feature tour flow", "Onboarding checklist for new users"]
+                },
+                {
+                    id: "clipora",
+                    name: "Clipora AI",
+                    icon: "video",
+                    desc: "Short-form hooks, video outlines, and pacing cues.",
+                    field1Label: "Video Format",
+                    field1Options: ["Short-Form Reel / Short (60s)", "Tutorial Walkthrough (5m)", "Product Demo Script", "Hook Variations"],
+                    field2Label: "Pacing & Style",
+                    field2Options: ["Fast-Paced & Punchy", "Step-by-Step Walkthrough", "Calm Explainer", "Story-Driven"],
+                    isCode: false,
+                    suggestions: ["60-second workflow tip script", "5-minute dashboard walkthrough outline", "3 opening hooks for a launch video", "Screen-recording demo script"]
+                },
+                {
+                    id: "finora",
+                    name: "Finora AI",
+                    icon: "pie-chart",
+                    desc: "Illustrative budget allocations, runway notes, and cost breakdowns.",
+                    field1Label: "Financial Model",
+                    field1Options: ["Monthly Budget Split", "Runway & Burn Sketch", "Subscription Audit", "Freelance Buffer Plan"],
+                    field2Label: "Planning Horizon",
+                    field2Options: ["Monthly", "Quarterly", "6-Month Runway", "Annual"],
+                    isCode: false,
+                    suggestions: ["Monthly operating budget split", "Solo builder 6-month runway model", "Software stack cost review", "Tax & reserve allocation checklist"]
+                },
+                {
+                    id: "studypilot",
+                    name: "StudyPilot AI",
+                    icon: "book-open",
+                    desc: "Study guides, concept breakdowns, flashcards, and practice questions.",
+                    field1Label: "Study Format",
+                    field1Options: ["Concept Breakdown", "Flashcard Set", "Practice Quiz", "Revision Checklist"],
+                    field2Label: "Difficulty Level",
+                    field2Options: ["Beginner", "Intermediate", "Exam Review", "Deep Dive"],
+                    isCode: false,
+                    suggestions: ["HTTP caching & ETags study guide", "JavaScript event loop flashcards", "SQL indexing practice questions", "System design trade-offs summary"]
+                },
+                {
+                    id: "supportly",
+                    name: "Supportly AI",
+                    icon: "message-square",
+                    desc: "Empathetic support replies, troubleshooting steps, and escalations.",
+                    field1Label: "Ticket Scenario",
+                    field1Options: ["Bug Triage Reply", "Billing / Refund Response", "Feature Request Follow-Up", "Escalation Handoff"],
+                    field2Label: "Response Tone",
+                    field2Options: ["Calm & Reassuring", "Concise & Actionable", "Apologetic & Clear", "Technical & Structured"],
+                    isCode: false,
+                    suggestions: ["Login/session timeout troubleshooting reply", "Subscription billing clarification", "Feature request acknowledgment", "Severity-2 incident update note"]
+                },
+                {
+                    id: "socialpilot",
+                    name: "SocialPilot AI",
+                    icon: "share-2",
+                    desc: "Channel-tailored posts, threads, and publishing schedules.",
+                    field1Label: "Target Channel",
+                    field1Options: ["LinkedIn Post", "X / Thread Draft", "Instagram Caption", "Weekly Content Calendar"],
+                    field2Label: "Content Angle",
+                    field2Options: ["Build-in-Public Update", "Practical Tip", "Lessons Learned", "Launch Highlight"],
+                    isCode: false,
+                    suggestions: ["Build-in-public weekly update", "5-part thread on UI accessibility", "Short post on shipping clean MVPs", "7-day posting schedule template"]
+                },
+                {
+                    id: "estateiq",
+                    name: "EstateIQ AI",
+                    icon: "home",
+                    desc: "Sample property descriptions, viewing checklists, and comparison notes.",
+                    field1Label: "Real Estate Output",
+                    field1Options: ["Listing Description", "Viewing Checklist", "Area Comparison Notes", "Client Inquiry Reply"],
+                    field2Label: "Property Segment",
+                    field2Options: ["Modern Apartment", "Family Home", "Commercial / Studio", "Rental Unit"],
+                    isCode: false,
+                    suggestions: ["Bright 2-bed apartment listing draft", "First viewing inspection checklist", "Two-neighborhood pros & cons summary", "Viewing follow-up message template"]
+                },
+                {
+                    id: "meetmind",
+                    name: "MeetMind AI",
+                    icon: "calendar",
+                    desc: "Structured meeting agendas, notes, decisions, and action items.",
+                    field1Label: "Meeting Artifact",
+                    field1Options: ["Meeting Agenda", "Notes & Action Items", "Sprint Kickoff Plan", "Decision Log Entry"],
+                    field2Label: "Session Type",
+                    field2Options: ["Product Sync", "Engineering Review", "Client Check-In", "Retrospective"],
+                    isCode: false,
+                    suggestions: ["30-minute weekly product sync agenda", "Action items & owners template", "Release readiness checklist meeting", "Architecture decision record summary"]
+                },
+                {
+                    id: "pixelmind",
+                    name: "PixelMind AI",
+                    icon: "image",
+                    desc: "Detailed visual prompt specs, compositions, and art direction notes.",
+                    field1Label: "Visual Brief Type",
+                    field1Options: ["UI / Editorial Concept", "Product Scene Spec", "Icon & Brand Direction", "Moodboard Prompt"],
+                    field2Label: "Visual Style",
+                    field2Options: ["Minimalist Glass & Neon", "Studio Lighting", "Clean Vector / Flat", "Architectural"],
+                    isCode: false,
+                    suggestions: ["Dark glass UI dashboard concept prompt", "Minimalist geometric app icon brief", "Desk setup lighting composition prompt", "Clean SaaS hero illustration brief"]
+                },
+                {
+                    id: "codepilot",
+                    name: "CodePilot AI",
+                    icon: "code",
+                    desc: "Readable starter code, refactoring notes, and debugging checklists.",
+                    field1Label: "Language / Stack",
+                    field1Options: ["JavaScript", "TypeScript", "Python", "SQL"],
+                    field2Label: "Task Mode",
+                    field2Options: ["Starter Implementation", "Refactor & Clean", "Debug Checklist", "Unit Test Outline"],
+                    isCode: true,
+                    suggestions: ["Safe localStorage wrapper helper", "Debounce search handler", "Filter & sort array utility", "Form validation helper function"]
+                },
+                {
+                    id: "insightly",
+                    name: "Insightly AI",
+                    icon: "bar-chart-3",
+                    desc: "Structured metric summaries, experiment notes, and KPI tables.",
+                    field1Label: "Analytics Deliverable",
+                    field1Options: ["KPI Executive Summary", "Funnel & Retention Review", "A/B Experiment Readout", "Data Audit Checklist"],
+                    field2Label: "Reporting Cadence",
+                    field2Options: ["Weekly Snapshot", "Monthly Review", "Quarterly Check", "Ad-Hoc Deep Dive"],
+                    isCode: false,
+                    suggestions: ["Weekly sign-up to activation summary", "User retention cohort review notes", "Landing page CTA conversion readout", "Tracking event QA checklist"]
+                }
+            ];
 
-            if (appState.savedItems.length === 0) {
-                list.innerHTML = `<div style="color:var(--text-muted); font-size:0.9rem;">No saved projects yet. Generate content in any workspace to save items here.</div>`;
-                return;
+            function readJsonStorage(key, fallback) {
+                try {
+                    const raw = localStorage.getItem(key);
+                    if (!raw) return fallback;
+                    const parsed = JSON.parse(raw);
+                    return parsed !== null && parsed !== undefined ? parsed : fallback;
+                } catch (_err) {
+                    return fallback;
+                }
             }
 
-            list.innerHTML = appState.savedItems.map(item => `
-                <div style="background:var(--bg-card); backdrop-filter:blur(16px); border:1px solid var(--border-color); padding:1rem; border-radius:var(--radius-md); display:flex; justify-content:space-between; align-items:flex-start;">
-                    <div>
-                        <span class="badge" style="font-size:0.7rem;">${item.catId.toUpperCase()}</span>
-                        <h4 style="font-size:0.95rem; margin:0.35rem 0;">${item.title}</h4>
-                        <p style="font-size:0.8rem; color:var(--text-secondary); max-width:600px; max-height:40px; overflow:hidden;">${item.content}</p>
-                    </div>
-                    <button class="btn btn-secondary btn-sm btn-icon" onclick="deleteSavedItem(${item.id})"><i data-lucide="trash-2"></i></button>
-                </div>
-            `).join('');
-            lucide.createIcons();
-        }
+            function writeJsonStorage(key, value) {
+                try {
+                    localStorage.setItem(key, JSON.stringify(value));
+                } catch (_err) {
+                    // Ignore storage write errors
+                }
+            }
 
-        function deleteSavedItem(id) {
-            appState.savedItems = appState.savedItems.filter(i => i.id !== id);
-            localStorage.setItem('omnexa_saved', JSON.stringify(appState.savedItems));
-            renderSavedProjects();
-            showToast('Deleted item');
-        }
+            function escapeHtml(str) {
+                return String(str ?? "")
+                    .replace(/&/g, "&amp;")
+                    .replace(/</g, "&lt;")
+                    .replace(/>/g, "&gt;")
+                    .replace(/"/g, "&quot;")
+                    .replace(/'/g, "&#39;");
+            }
 
-        // Assistant Chat Logic
-        function sendChatMessage() {
-            const input = document.getElementById('chat-input');
-            const query = input.value.trim();
-            if (!query) return;
+            const validIds = new Set(CATEGORIES.map(c => c.id));
+            const rawSaved = readJsonStorage(STORAGE_KEYS.saved, []);
+            const rawFavs = readJsonStorage(STORAGE_KEYS.favs, ["writeflow", "codepilot"]);
+            const rawRecent = readJsonStorage(STORAGE_KEYS.recent, []);
+            const rawChat = readJsonStorage(STORAGE_KEYS.chat, []);
 
-            const box = document.getElementById('chat-messages-box');
-            box.innerHTML += `<div class="message-bubble message-user">${escapeHtml(query)}</div>`;
-            input.value = '';
+            let state = {
+                theme: localStorage.getItem(STORAGE_KEYS.theme) === "light" ? "light" : "dark",
+                userName: (localStorage.getItem(STORAGE_KEYS.userName) || "Operator").trim() || "Operator",
+                savedItems: Array.isArray(rawSaved) ? rawSaved.filter(x => x && typeof x.content === "string") : [],
+                favorites: Array.isArray(rawFavs) ? rawFavs.filter(id => validIds.has(id)) : ["writeflow", "codepilot"],
+                recentTools: Array.isArray(rawRecent) ? rawRecent.filter(id => validIds.has(id)).slice(0, 6) : [],
+                chatHistory: Array.isArray(rawChat) ? rawChat.filter(m => m && (m.role === "user" || m.role === "ai") && typeof m.text === "string") : [],
+                activeTab: "overview"
+            };
 
-            box.scrollTop = box.scrollHeight;
+            function persistAll() {
+                writeJsonStorage(STORAGE_KEYS.saved, state.savedItems);
+                writeJsonStorage(STORAGE_KEYS.favs, state.favorites);
+                writeJsonStorage(STORAGE_KEYS.recent, state.recentTools);
+                writeJsonStorage(STORAGE_KEYS.chat, state.chatHistory);
+            }
 
-            setTimeout(() => {
-                const aiResponse = `I processed your request regarding "${query}". Based on Omnexa AI's integrated model logic, I recommend executing this through our specialized tool categories or implementing a direct workflow sequence.`;
-                box.innerHTML += `<div class="message-bubble message-ai">${aiResponse}</div>`;
-                box.scrollTop = box.scrollHeight;
-            }, 500);
-        }
+            function hydrateIcons() {
+                if (window.lucide && typeof window.lucide.createIcons === "function") {
+                    window.lucide.createIcons();
+                }
+            }
 
-        function clearChat() {
-            document.getElementById('chat-messages-box').innerHTML = `<div class="message-bubble message-ai">Chat history cleared. How can I assist you now?</div>`;
-        }
+            // Theme & User Profile
+            function applyTheme() {
+                document.documentElement.setAttribute("data-theme", state.theme);
+                const sel = document.getElementById("setting-theme-select");
+                if (sel) sel.value = state.theme;
+                document.querySelectorAll(".theme-icon").forEach(ic => {
+                    ic.setAttribute("data-lucide", state.theme === "dark" ? "sun" : "moon");
+                });
+                hydrateIcons();
+            }
 
-        // Settings Actions
-        function saveSettings() {
-            showToast('Workspace settings saved');
-        }
+            window.toggleTheme = function () {
+                state.theme = state.theme === "dark" ? "light" : "dark";
+                try { localStorage.setItem(STORAGE_KEYS.theme, state.theme); } catch (_e) {}
+                applyTheme();
+                showToast(`Switched to ${state.theme} mode`);
+            };
 
-        function clearAllData() {
-            if (confirm('Clear all local saved projects and settings?')) {
-                localStorage.clear();
-                appState.savedItems = [];
+            window.setTheme = function (mode) {
+                if (mode !== "dark" && mode !== "light") return;
+                state.theme = mode;
+                try { localStorage.setItem(STORAGE_KEYS.theme, state.theme); } catch (_e) {}
+                applyTheme();
+                showToast(`Theme set to ${mode}`);
+            };
+
+            function syncUserNameUI() {
+                const nameInput = document.getElementById("setting-user-name");
+                const welcomeEl = document.getElementById("welcome-user-name");
+                const pillEl = document.getElementById("topbar-user-pill");
+                if (nameInput) nameInput.value = state.userName;
+                if (welcomeEl) welcomeEl.textContent = state.userName;
+                if (pillEl) pillEl.textContent = state.userName;
+            }
+
+            window.saveSettings = function () {
+                const input = document.getElementById("setting-user-name");
+                const nextName = (input?.value || "").trim() || "Operator";
+                state.userName = nextName;
+                try { localStorage.setItem(STORAGE_KEYS.userName, nextName); } catch (_e) {}
+                syncUserNameUI();
+                showToast("Workspace preferences saved");
+            };
+
+            // Toast
+            window.showToast = function (msg) {
+                const container = document.getElementById("toast-container");
+                if (!container) return;
+                const el = document.createElement("div");
+                el.className = "toast";
+                el.innerHTML = `<i data-lucide="check-circle" style="color:var(--accent-primary); width:17px; flex-shrink:0;"></i><span>${escapeHtml(msg)}</span>`;
+                container.appendChild(el);
+                hydrateIcons();
+                setTimeout(() => el.remove(), 2800);
+            };
+
+            // Accessible Modal
+            let lastFocusedBeforeModal = null;
+
+            window.openModal = function (title, bodyHtml) {
+                lastFocusedBeforeModal = document.activeElement;
+                const modal = document.getElementById("app-modal");
+                const titleEl = document.getElementById("modal-title");
+                const bodyEl = document.getElementById("modal-body");
+                if (!modal || !titleEl || !bodyEl) return;
+                titleEl.textContent = title;
+                bodyEl.innerHTML = bodyHtml;
+                modal.classList.add("active");
+                hydrateIcons();
+            };
+
+            window.closeModal = function () {
+                const modal = document.getElementById("app-modal");
+                if (!modal) return;
+                modal.classList.remove("active");
+                if (lastFocusedBeforeModal && typeof lastFocusedBeforeModal.focus === "function") {
+                    lastFocusedBeforeModal.focus();
+                }
+            };
+
+            document.getElementById("app-modal")?.addEventListener("click", (e) => {
+                if (e.target.id === "app-modal") closeModal();
+            });
+
+            document.addEventListener("keydown", (e) => {
+                if (e.key === "Escape") {
+                    closeModal();
+                    closeMobileSidebar();
+                    closeSearchDropdown();
+                }
+            });
+
+            window.openOnboardingModal = function () {
+                openModal(
+                    "Welcome to Omnexa AI Workspace",
+                    `<p style="color:var(--text-secondary); font-size:0.9rem; margin-bottom:0.85rem;">
+                        Omnexa AI organizes 13 specialized demo workspaces, saved local projects, and a unified assistant in one view.
+                    </p>
+                    <ol style="padding-left:1.2rem; display:flex; flex-direction:column; gap:0.5rem; font-size:0.88rem; margin-bottom:1.15rem;">
+                        <li>Pick any of the 13 AI tools from the sidebar or overview grid.</li>
+                        <li>Use a suggestion chip or fill the tool's specific options and prompt box.</li>
+                        <li>Click <strong>Generate</strong>, then <strong>Copy</strong>, <strong>Download</strong>, or <strong>Save</strong> to your local library.</li>
+                    </ol>
+                    <button type="button" class="btn btn-primary" onclick="closeModal()">Got It</button>`
+                );
+            };
+
+            // Landing & Dashboard Navigation
+            window.showLanding = function () {
+                document.getElementById("public-landing").style.display = "block";
+                document.getElementById("app-dashboard").style.display = "none";
+                closeMobileSidebar();
+                window.scrollTo({ top: 0, behavior: "smooth" });
+            };
+
+            window.launchApp = function (tabId) {
+                document.getElementById("public-landing").style.display = "none";
+                document.getElementById("app-dashboard").style.display = "block";
+                switchTab(tabId || "overview");
+                window.scrollTo({ top: 0, behavior: "smooth" });
+            };
+
+            function recordRecentTool(toolId) {
+                if (!validIds.has(toolId)) return;
+                state.recentTools = [toolId, ...state.recentTools.filter(id => id !== toolId)].slice(0, 5);
+                writeJsonStorage(STORAGE_KEYS.recent, state.recentTools);
+                renderSidebarLists();
+            }
+
+            window.toggleFavorite = function (toolId, event) {
+                if (event) event.stopPropagation();
+                if (!validIds.has(toolId)) return;
+                if (state.favorites.includes(toolId)) {
+                    state.favorites = state.favorites.filter(id => id !== toolId);
+                    showToast("Removed from Favourites");
+                } else {
+                    state.favorites.unshift(toolId);
+                    showToast("Added to Favourites");
+                }
+                writeJsonStorage(STORAGE_KEYS.favs, state.favorites);
+                updateDashboardStats();
+                renderSidebarLists();
+                renderDashboardCatalog();
+                renderLandingCategories();
+            };
+
+            window.switchTab = function (tabId) {
+                const targetId = `view-${tabId}`;
+                const targetView = document.getElementById(targetId);
+                if (!targetView) return;
+
+                state.activeTab = tabId;
+                document.querySelectorAll(".workspace-view").forEach(v => v.classList.remove("active"));
+                targetView.classList.add("active");
+
+                document.querySelectorAll(".sidebar .nav-item").forEach(btn => {
+                    btn.classList.toggle("active", btn.getAttribute("data-nav") === tabId);
+                });
+
+                if (validIds.has(tabId)) {
+                    recordRecentTool(tabId);
+                }
+
+                if (tabId === "projects") {
+                    renderSavedProjects();
+                } else if (tabId === "assistant") {
+                    renderChatMessages();
+                }
+
+                closeMobileSidebar();
+                closeSearchDropdown();
+                window.scrollTo({ top: 0, behavior: "smooth" });
+            };
+
+            window.toggleMobileSidebar = function () {
+                const sb = document.getElementById("app-sidebar");
+                const bd = document.getElementById("sidebar-backdrop");
+                if (!sb || !bd) return;
+                const open = sb.classList.toggle("mobile-open");
+                bd.classList.toggle("open", open);
+            };
+
+            window.closeMobileSidebar = function () {
+                document.getElementById("app-sidebar")?.classList.remove("mobile-open");
+                document.getElementById("sidebar-backdrop")?.classList.remove("open");
+            };
+
+            // Hero Preview Switcher
+            const HERO_PREVIEWS = {
+                code: `// Sample local output · CodePilot AI (TypeScript)\nexport function chunkItems<T>(items: T[], size = 10): T[][] {\n  if (size <= 0) return [items];\n  const pages: T[][] = [];\n  for (let i = 0; i < items.length; i += size) pages.push(items.slice(i, i + size));\n  return pages;\n}`,
+                write: `### WriteFlow AI · Launch Brief (Demo)\n• Headline: Ship structured workflows without tab overload.\n• Audience: Product teams & solo builders.\n• Next Step: Test a tailored prompt inside the WriteFlow workspace.`,
+                finance: `### Finora AI · Illustrative Monthly Allocation (Demo)\n• Core Operations: 45%\n• Product & Growth: 25%\n• Cash Reserve: 20%\n• Software & Tools: 10% (Estimate only)`
+            };
+
+            window.setHeroPreview = function (key, btnEl) {
+                const body = document.getElementById("hero-preview-body");
+                if (body && HERO_PREVIEWS[key]) {
+                    body.textContent = HERO_PREVIEWS[key];
+                }
+                document.querySelectorAll("[data-preview-key]").forEach(b => b.classList.remove("active"));
+                if (btnEl) btnEl.classList.add("active");
+            };
+
+            // ROI Calculator
+            window.calculateROI = function () {
+                const hoursInput = document.getElementById("roi-weekly-hours");
+                const pctInput = document.getElementById("roi-saved-pct");
+                const rateInput = document.getElementById("roi-hourly-rate");
+                const weeksInput = document.getElementById("roi-weeks-month");
+                const errEl = document.getElementById("roi-error");
+
+                const weeklyHours = Number(hoursInput?.value);
+                const savedPct = Number(pctInput?.value);
+                const hourlyRate = Number(rateInput?.value);
+                const weeksPerMonth = Number(weeksInput?.value);
+
+                if (document.getElementById("roi-hours-label")) {
+                    document.getElementById("roi-hours-label").textContent = `${Number.isFinite(weeklyHours) ? weeklyHours : 0}h`;
+                }
+
+                if (
+                    !Number.isFinite(weeklyHours) || weeklyHours < 0 || weeklyHours > 168 ||
+                    !Number.isFinite(savedPct) || savedPct < 0 || savedPct > 100 ||
+                    !Number.isFinite(hourlyRate) || hourlyRate < 0 || hourlyRate > 10000 ||
+                    !Number.isFinite(weeksPerMonth) || weeksPerMonth <= 0 || weeksPerMonth > 5.5
+                ) {
+                    if (errEl) errEl.textContent = "Enter valid values: weekly hours (0–168), saved % (0–100), hourly rate (0–10000), and weeks/month (0.5–5.5).";
+                    return;
+                }
+                if (errEl) errEl.textContent = "";
+
+                const weeklySavedHours = weeklyHours * (savedPct / 100);
+                const monthlySavedHours = weeklySavedHours * weeksPerMonth;
+                const monthlySavings = monthlySavedHours * hourlyRate;
+
+                document.getElementById("roi-out-weekly-hrs").textContent = `${weeklySavedHours.toFixed(1)} hrs`;
+                document.getElementById("roi-out-monthly-hrs").textContent = `${monthlySavedHours.toFixed(1)} hrs`;
+                document.getElementById("roi-out-monthly-money").textContent = `$${Math.round(monthlySavings).toLocaleString()}`;
+                document.getElementById("roi-assumptions").textContent =
+                    `Assumptions (illustrative demo only): ${weeklyHours} hrs/wk × ${savedPct}% time saved × ${weeksPerMonth} wks/mo × $${hourlyRate}/hr.`;
+            };
+
+            // FAQ
+            window.toggleFaq = function (itemEl) {
+                if (!itemEl) return;
+                const isOpen = itemEl.classList.toggle("open");
+                const btn = itemEl.querySelector(".faq-question");
+                if (btn) btn.setAttribute("aria-expanded", String(isOpen));
+            };
+
+            // Rendering Catalogs & Sidebar
+            function renderLandingCategories() {
+                const grid = document.getElementById("landing-categories-grid");
+                if (!grid) return;
+                grid.innerHTML = CATEGORIES.map(cat => {
+                    const isFav = state.favorites.includes(cat.id);
+                    return `
+                        <article class="cat-card">
+                            <div>
+                                <div class="cat-top-row">
+                                    <div class="cat-icon"><i data-lucide="${escapeHtml(cat.icon)}"></i></div>
+                                    <button type="button" class="btn btn-secondary btn-sm btn-icon" aria-pressed="${isFav}" aria-label="Favourite ${escapeHtml(cat.name)}" onclick="toggleFavorite('${cat.id}', event)">
+                                        <i data-lucide="star" style="color:${isFav ? "var(--warning)" : "currentColor"};"></i>
+                                    </button>
+                                </div>
+                                <h3 style="font-size: 1.05rem; font-weight: 700; margin-bottom: 0.4rem;">${escapeHtml(cat.name)}</h3>
+                                <p style="font-size: 0.85rem; color: var(--text-secondary);">${escapeHtml(cat.desc)}</p>
+                            </div>
+                            <div style="margin-top: 1.1rem;">
+                                <button type="button" class="btn btn-secondary btn-sm" style="width:100%;" onclick="launchApp('${cat.id}')">
+                                    <span>Open Tool</span><i data-lucide="arrow-up-right" style="width:14px;"></i>
+                                </button>
+                            </div>
+                        </article>
+                    `;
+                }).join("");
+                hydrateIcons();
+            }
+
+            function renderSidebarLists() {
+                const listEl = document.getElementById("sidebar-categories-list");
+                const recentSec = document.getElementById("sidebar-recent-section");
+                const recentEl = document.getElementById("sidebar-recent-list");
+                const favSec = document.getElementById("sidebar-fav-section");
+                const favEl = document.getElementById("sidebar-fav-list");
+
+                if (listEl) {
+                    listEl.innerHTML = CATEGORIES.map(cat => `
+                        <button type="button" class="nav-item ${state.activeTab === cat.id ? "active" : ""}" data-nav="${cat.id}" onclick="switchTab('${cat.id}')">
+                            <span class="nav-item-left"><i data-lucide="${escapeHtml(cat.icon)}"></i><span>${escapeHtml(cat.name)}</span></span>
+                        </button>
+                    `).join("");
+                }
+
+                if (recentSec && recentEl) {
+                    if (state.recentTools.length > 0) {
+                        recentSec.style.display = "block";
+                        recentEl.innerHTML = state.recentTools.map(id => {
+                            const cat = CATEGORIES.find(c => c.id === id);
+                            if (!cat) return "";
+                            return `<button type="button" class="nav-item ${state.activeTab === id ? "active" : ""}" data-nav="${id}" onclick="switchTab('${id}')">
+                                <span class="nav-item-left"><i data-lucide="clock"></i><span>${escapeHtml(cat.name)}</span></span>
+                            </button>`;
+                        }).join("");
+                    } else {
+                        recentSec.style.display = "none";
+                    }
+                }
+
+                if (favSec && favEl) {
+                    if (state.favorites.length > 0) {
+                        favSec.style.display = "block";
+                        favEl.innerHTML = state.favorites.map(id => {
+                            const cat = CATEGORIES.find(c => c.id === id);
+                            if (!cat) return "";
+                            return `<button type="button" class="nav-item ${state.activeTab === id ? "active" : ""}" data-nav="${id}" onclick="switchTab('${id}')">
+                                <span class="nav-item-left"><i data-lucide="star" style="color:var(--warning);"></i><span>${escapeHtml(cat.name)}</span></span>
+                            </button>`;
+                        }).join("");
+                    } else {
+                        favSec.style.display = "none";
+                    }
+                }
+
+                hydrateIcons();
+            }
+
+            window.renderDashboardCatalog = function () {
+                const grid = document.getElementById("dash-categories-grid");
+                if (!grid) return;
+                const q = (document.getElementById("catalog-search")?.value || "").trim().toLowerCase();
+                const mode = document.getElementById("catalog-filter-mode")?.value || "all";
+
+                const filtered = CATEGORIES.filter(cat => {
+                    if (mode === "fav" && !state.favorites.includes(cat.id)) return false;
+                    if (mode === "recent" && !state.recentTools.includes(cat.id)) return false;
+                    if (!q) return true;
+                    return cat.name.toLowerCase().includes(q) || cat.desc.toLowerCase().includes(q);
+                });
+
+                if (filtered.length === 0) {
+                    grid.innerHTML = `<div class="panel-card" style="grid-column:1 / -1; text-align:center;">
+                        <p style="color:var(--text-secondary); margin-bottom:0.75rem;">No workspaces match "${escapeHtml(q)}" or the selected filter.</p>
+                        <button type="button" class="btn btn-secondary btn-sm" onclick="resetCatalogFilter()">Reset Filter</button>
+                    </div>`;
+                    return;
+                }
+
+                grid.innerHTML = filtered.map(cat => {
+                    const isFav = state.favorites.includes(cat.id);
+                    return `
+                        <article class="cat-card">
+                            <div>
+                                <div class="cat-top-row">
+                                    <div class="cat-icon"><i data-lucide="${escapeHtml(cat.icon)}"></i></div>
+                                    <button type="button" class="btn btn-secondary btn-sm btn-icon" aria-pressed="${isFav}" aria-label="Toggle favourite for ${escapeHtml(cat.name)}" onclick="toggleFavorite('${cat.id}', event)">
+                                        <i data-lucide="star" style="color:${isFav ? "var(--warning)" : "currentColor"};"></i>
+                                    </button>
+                                </div>
+                                <h3 style="font-size: 1rem; font-weight: 700; margin-bottom: 0.35rem;">${escapeHtml(cat.name)}</h3>
+                                <p style="font-size: 0.82rem; color: var(--text-secondary);">${escapeHtml(cat.desc)}</p>
+                            </div>
+                            <div style="margin-top: 1rem;">
+                                <button type="button" class="btn btn-primary btn-sm" style="width:100%;" onclick="switchTab('${cat.id}')">Launch Workspace</button>
+                            </div>
+                        </article>
+                    `;
+                }).join("");
+                hydrateIcons();
+            };
+
+            window.resetCatalogFilter = function () {
+                const s = document.getElementById("catalog-search");
+                const m = document.getElementById("catalog-filter-mode");
+                if (s) s.value = "";
+                if (m) m.value = "all";
+                renderDashboardCatalog();
+            };
+
+            function updateDashboardStats() {
+                const savedCount = state.savedItems.length;
+                const favCount = state.favorites.length;
+                const sEl = document.getElementById("stat-saved-count");
+                const fEl = document.getElementById("stat-fav-count");
+                const bEl = document.getElementById("sidebar-saved-badge");
+                if (sEl) sEl.textContent = `${savedCount} ${savedCount === 1 ? "Item" : "Items"}`;
+                if (fEl) fEl.textContent = `${favCount} ${favCount === 1 ? "Tool" : "Tools"}`;
+                if (bEl) bEl.textContent = String(savedCount);
+            }
+
+            // 13 Specialized Tool Workspaces
+            function renderToolWorkspaces() {
+                const container = document.getElementById("dynamic-tool-workspaces");
+                if (!container) return;
+
+                container.innerHTML = CATEGORIES.map(cat => {
+                    const chips = cat.suggestions.map(s =>
+                        `<button type="button" class="suggestion-chip" onclick="applyChip('${cat.id}', '${escapeHtml(s)}')">${escapeHtml(s)}</button>`
+                    ).join("");
+                    const opts1 = cat.field1Options.map(o => `<option value="${escapeHtml(o)}">${escapeHtml(o)}</option>`).join("");
+                    const opts2 = cat.field2Options.map(o => `<option value="${escapeHtml(o)}">${escapeHtml(o)}</option>`).join("");
+
+                    return `
+                        <section id="view-${cat.id}" class="workspace-view" aria-label="${escapeHtml(cat.name)} workspace">
+                            <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:1rem; flex-wrap:wrap; margin-bottom:1.25rem;">
+                                <div>
+                                    <div style="display:flex; align-items:center; gap:0.5rem; flex-wrap:wrap;">
+                                        <span class="badge"><i data-lucide="${escapeHtml(cat.icon)}"></i><span>${escapeHtml(cat.name)}</span></span>
+                                        <span class="demo-tag">Simulated Local Output</span>
+                                    </div>
+                                    <h1 style="font-size: 1.45rem; font-weight: 800; margin-top: 0.35rem;">${escapeHtml(cat.name)}</h1>
+                                    <p style="color: var(--text-secondary); font-size: 0.86rem;">${escapeHtml(cat.desc)}</p>
+                                </div>
+                                <button type="button" class="btn btn-secondary btn-sm" onclick="switchTab('overview')">← Back to Overview</button>
+                            </div>
+
+                            <div class="tool-layout">
+                                <div class="panel-card">
+                                    <h2 style="font-size: 1rem; margin-bottom: 0.7rem; font-weight: 700;">Workspace Inputs</h2>
+
+                                    <div class="form-label" style="margin-bottom:0.35rem;">Starter Prompt Chips</div>
+                                    <div class="chip-group">${chips}</div>
+
+                                    <div class="form-group">
+                                        <div style="display:flex; justify-content:space-between; align-items:center; gap:0.5rem;">
+                                            <label class="form-label" for="${cat.id}-prompt">Prompt / Context *</label>
+                                            <button type="button" class="btn btn-secondary btn-sm" onclick="enhancePrompt('${cat.id}')">Enhance Prompt</button>
+                                        </div>
+                                        <textarea class="form-control" id="${cat.id}-prompt" placeholder="Enter your topic, constraints, or requirements..."></textarea>
+                                        <div class="form-error" id="${cat.id}-error" role="alert"></div>
+                                    </div>
+
+                                    <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(175px, 1fr)); gap:0.85rem;">
+                                        <div class="form-group">
+                                            <label class="form-label" for="${cat.id}-opt1">${escapeHtml(cat.field1Label)}</label>
+                                            <select class="form-select" id="${cat.id}-opt1">${opts1}</select>
+                                        </div>
+                                        <div class="form-group">
+                                            <label class="form-label" for="${cat.id}-opt2">${escapeHtml(cat.field2Label)}</label>
+                                            <select class="form-select" id="${cat.id}-opt2">${opts2}</select>
+                                        </div>
+                                    </div>
+
+                                    <div style="display:flex; gap:0.6rem; flex-wrap:wrap; margin-top:0.35rem;">
+                                        <button type="button" class="btn btn-primary" style="flex:1;" id="${cat.id}-gen-btn" onclick="generateToolOutput('${cat.id}', false)">
+                                            <i data-lucide="sparkles"></i><span>Generate Output</span>
+                                        </button>
+                                        <button type="button" class="btn btn-secondary" onclick="generateToolOutput('${cat.id}', true)" title="Regenerate output">
+                                            <i data-lucide="rotate-cw"></i><span>Regenerate</span>
+                                        </button>
+                                        <button type="button" class="btn btn-secondary" onclick="clearToolWorkspace('${cat.id}')">
+                                            <span>Clear</span>
+                                        </button>
+                                    </div>
+                                </div>
+
+                                <div class="panel-card">
+                                    <div style="display:flex; justify-content:space-between; align-items:center; gap:0.5rem; margin-bottom:0.75rem;">
+                                        <h2 style="font-size: 1rem; font-weight: 700;">Generated Output</h2>
+                                        <span class="demo-tag" id="${cat.id}-status">Ready</span>
+                                    </div>
+
+                                    <div class="output-box ${cat.isCode ? "code-mode" : ""}" id="${cat.id}-output" aria-live="polite">No output generated yet. Select a suggestion chip or enter a prompt and click Generate Output.</div>
+
+                                    <div class="output-toolbar">
+                                        <button type="button" class="btn btn-secondary btn-sm" onclick="copyOutput('${cat.id}')">
+                                            <i data-lucide="copy"></i><span>Copy</span>
+                                        </button>
+                                        <button type="button" class="btn btn-secondary btn-sm" onclick="downloadOutput('${cat.id}')">
+                                            <i data-lucide="download"></i><span>Download</span>
+                                        </button>
+                                        <button type="button" class="btn btn-primary btn-sm" onclick="saveToolProject('${cat.id}')">
+                                            <i data-lucide="bookmark"></i><span>Save Project</span>
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </section>
+                    `;
+                }).join("");
+                hydrateIcons();
+            }
+
+            window.applyChip = function (catId, text) {
+                const el = document.getElementById(`${catId}-prompt`);
+                const err = document.getElementById(`${catId}-error`);
+                if (el) {
+                    el.value = text;
+                    el.focus();
+                }
+                if (err) err.textContent = "";
+            };
+
+            window.enhancePrompt = function (catId) {
+                const el = document.getElementById(`${catId}-prompt`);
+                const err = document.getElementById(`${catId}-error`);
+                if (!el) return;
+                const raw = el.value.trim();
+                if (!raw) {
+                    if (err) err.textContent = "Enter a short topic first before enhancing the prompt.";
+                    return;
+                }
+                if (err) err.textContent = "";
+                el.value = `${raw} — include clear headings, practical steps, and concrete edge cases.`;
+                showToast("Prompt expanded with structured detail");
+            };
+
+            window.clearToolWorkspace = function (catId) {
+                const promptEl = document.getElementById(`${catId}-prompt`);
+                const outEl = document.getElementById(`${catId}-output`);
+                const errEl = document.getElementById(`${catId}-error`);
+                const stEl = document.getElementById(`${catId}-status`);
+                if (promptEl) promptEl.value = "";
+                if (errEl) errEl.textContent = "";
+                if (stEl) stEl.textContent = "Cleared";
+                if (outEl) {
+                    outEl.dataset.hasResult = "";
+                    outEl.textContent = "Workspace cleared. Enter a new prompt and click Generate Output.";
+                }
+            };
+
+            function buildTailoredOutput(cat, prompt, opt1, opt2, isRegen) {
+                const variantTag = isRegen ? " (Alternative Pass)" : "";
+                if (cat.id === "codepilot") {
+                    const fnSuffix = isRegen ? "Safe" : "Clean";
+                    if (opt1 === "Python") {
+                        return `# CodePilot AI · Python (${opt2})${variantTag}\n# Prompt: ${prompt}\n\ndef run_workflow(items: list[dict]) -> list[dict]:\n    if not items:\n        return []\n    return [{**item, "processed": True} for item in items]\n`;
+                    }
+                    if (opt1 === "SQL") {
+                        return `-- CodePilot AI · SQL (${opt2})${variantTag}\n-- Prompt: ${prompt}\nSELECT id, status, COUNT(*) AS total_records\nFROM workspace_events\nWHERE created_at >= CURRENT_DATE - INTERVAL '30 days'\nGROUP BY id, status\nORDER BY total_records DESC;\n`;
+                    }
+                    return `// CodePilot AI · ${opt1} (${opt2})${variantTag}\n// Prompt: ${prompt}\nexport function handle${fnSuffix}Task(input) {\n  if (input === null || input === undefined) {\n    throw new Error("Input value is required");\n  }\n  return { ok: true, mode: "${opt2}", summary: String(input).trim() };\n}\n`;
+                }
+
+                if (cat.id === "finora") {
+                    return `[Demo Simulation — Not Financial Advice]\n${cat.name} · ${opt1} (${opt2})${variantTag}\nTopic: ${prompt}\n\n• Core Operations: 45%\n• Growth & Acquisition: 25%\n• Contingency Reserve: 20%\n• Tooling & Overhead: 10%\n\nNext Step: Adjust percentages to match actual cash flow and verify with a qualified advisor.`;
+                }
+
+                return `[Demo Simulation — Local Template Output]\n${cat.name} · ${opt1} · ${opt2}${variantTag}\nRequest: ${prompt}\n\n1. Objective & Scope\n   Clarify the exact deliverable for "${prompt}" using ${opt1.toLowerCase()} in a ${opt2.toLowerCase()} style.\n\n2. Key Points\n   • Lead with the primary outcome and audience takeaway.\n   • Keep steps concise, verifiable, and easy to act on.\n   • Review and customize placeholders before publishing.`;
+            }
+
+            window.generateToolOutput = function (catId, isRegen) {
+                const cat = CATEGORIES.find(c => c.id === catId);
+                const promptEl = document.getElementById(`${catId}-prompt`);
+                const errEl = document.getElementById(`${catId}-error`);
+                const outEl = document.getElementById(`${catId}-output`);
+                const stEl = document.getElementById(`${catId}-status`);
+                const genBtn = document.getElementById(`${catId}-gen-btn`);
+
+                if (!cat || !promptEl || !outEl) return;
+                const prompt = promptEl.value.trim();
+                if (!prompt) {
+                    if (errEl) errEl.textContent = "Please enter a prompt or select a suggestion chip.";
+                    promptEl.focus();
+                    return;
+                }
+                if (errEl) errEl.textContent = "";
+
+                const opt1 = document.getElementById(`${catId}-opt1`)?.value || "";
+                const opt2 = document.getElementById(`${catId}-opt2`)?.value || "";
+
+                if (stEl) stEl.textContent = "Generating...";
+                if (genBtn) genBtn.disabled = true;
+                outEl.textContent = `Running local demo generator for ${cat.name}...`;
+
+                setTimeout(() => {
+                    const text = buildTailoredOutput(cat, prompt, opt1, opt2, Boolean(isRegen));
+                    outEl.textContent = text;
+                    outEl.dataset.hasResult = "1";
+                    outEl.dataset.lastPrompt = prompt;
+                    outEl.dataset.lastOpt1 = opt1;
+                    outEl.dataset.lastOpt2 = opt2;
+                    if (stEl) stEl.textContent = "Demo Output Ready";
+                    if (genBtn) genBtn.disabled = false;
+                    showToast(`${cat.name} output generated`);
+                }, 220);
+            };
+
+            window.copyOutput = function (catId) {
+                const outEl = document.getElementById(`${catId}-output`);
+                if (!outEl || !outEl.dataset.hasResult) {
+                    showToast("Generate an output first before copying");
+                    return;
+                }
+                const text = outEl.textContent;
+                if (navigator.clipboard && typeof navigator.clipboard.writeText === "function") {
+                    navigator.clipboard.writeText(text).then(
+                        () => showToast("Copied output to clipboard"),
+                        () => fallbackCopy(text)
+                    );
+                } else {
+                    fallbackCopy(text);
+                }
+            };
+
+            function fallbackCopy(text) {
+                const ta = document.createElement("textarea");
+                ta.value = text;
+                ta.style.position = "fixed";
+                ta.style.opacity = "0";
+                document.body.appendChild(ta);
+                ta.select();
+                try {
+                    document.execCommand("copy");
+                    showToast("Copied output to clipboard");
+                } catch (_e) {
+                    showToast("Unable to copy automatically");
+                }
+                ta.remove();
+            }
+
+            window.downloadOutput = function (catId) {
+                const cat = CATEGORIES.find(c => c.id === catId);
+                const outEl = document.getElementById(`${catId}-output`);
+                if (!cat || !outEl || !outEl.dataset.hasResult) {
+                    showToast("Generate an output first before downloading");
+                    return;
+                }
+                let ext = "md";
+                if (cat.id === "codepilot") {
+                    const lang = outEl.dataset.lastOpt1 || "JavaScript";
+                    ext = lang === "Python" ? "py" : lang === "SQL" ? "sql" : lang === "TypeScript" ? "ts" : "js";
+                }
+                const blob = new Blob([outEl.textContent], { type: "text/plain;charset=utf-8" });
+                const url = URL.createObjectURL(blob);
+                const a = document.createElement("a");
+                a.href = url;
+                a.download = `${cat.id}-output.${ext}`;
+                document.body.appendChild(a);
+                a.click();
+                a.remove();
+                URL.revokeObjectURL(url);
+                showToast(`Downloaded ${cat.id}-output.${ext}`);
+            };
+
+            // Saved Projects Library
+            window.saveToolProject = function (catId) {
+                const cat = CATEGORIES.find(c => c.id === catId);
+                const outEl = document.getElementById(`${catId}-output`);
+                if (!cat || !outEl || !outEl.dataset.hasResult) {
+                    showToast("Generate an output before saving to projects");
+                    return;
+                }
+
+                const content = outEl.textContent;
+                const promptText = outEl.dataset.lastPrompt || "";
+                const duplicate = state.savedItems.find(item => item.catId === catId && item.content === content);
+                if (duplicate) {
+                    showToast("This exact output is already in Saved Projects");
+                    return;
+                }
+
+                const item = {
+                    id: `${Date.now()}-${Math.random().toString(36).slice(2, 7)}`,
+                    catId,
+                    toolName: cat.name,
+                    title: `${cat.name}: ${promptText.slice(0, 42) || "Draft"}`,
+                    prompt: promptText,
+                    content,
+                    createdAt: new Date().toLocaleString()
+                };
+
+                state.savedItems.unshift(item);
+                writeJsonStorage(STORAGE_KEYS.saved, state.savedItems);
+                updateDashboardStats();
                 renderSavedProjects();
-                showToast('All local storage data cleared');
+                showToast("Saved to Projects");
+            };
+
+            function populateSavedFilterOptions() {
+                const sel = document.getElementById("saved-tool-filter");
+                if (!sel) return;
+                const current = sel.value || "all";
+                sel.innerHTML = `<option value="all">All Tools</option>` + CATEGORIES.map(c =>
+                    `<option value="${c.id}">${escapeHtml(c.name)}</option>`
+                ).join("");
+                sel.value = current;
             }
-        }
 
-        function closeModal() {
-            document.getElementById('app-modal').classList.remove('active');
-        }
+            window.renderSavedProjects = function () {
+                populateSavedFilterOptions();
+                updateDashboardStats();
 
-        function escapeHtml(text) {
-            return text.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
-        }
+                const listEl = document.getElementById("saved-items-list");
+                if (!listEl) return;
 
-        function handleGlobalSearch(query) {
-            if (!query.trim()) return;
-        }
+                const query = (document.getElementById("saved-search-input")?.value || "").trim().toLowerCase();
+                const toolFilter = document.getElementById("saved-tool-filter")?.value || "all";
+
+                const items = state.savedItems.filter(item => {
+                    if (toolFilter !== "all" && item.catId !== toolFilter) return false;
+                    if (!query) return true;
+                    return (
+                        String(item.title || "").toLowerCase().includes(query) ||
+                        String(item.content || "").toLowerCase().includes(query) ||
+                        String(item.prompt || "").toLowerCase().includes(query)
+                    );
+                });
+
+                if (items.length === 0) {
+                    listEl.innerHTML = `<div class="panel-card" style="text-align:center;">
+                        <p style="color:var(--text-secondary); margin-bottom:0.75rem;">
+                            ${state.savedItems.length === 0 ? "No saved projects yet. Generate content in any workspace and click Save Project." : "No saved items match your current filter."}
+                        </p>
+                        <button type="button" class="btn btn-primary btn-sm" onclick="switchTab('writeflow')">Try WriteFlow AI</button>
+                    </div>`;
+                    return;
+                }
+
+                listEl.innerHTML = items.map(item => `
+                    <article class="saved-item-card">
+                        <div style="flex:1; min-width:220px;">
+                            <div style="display:flex; align-items:center; gap:0.5rem; flex-wrap:wrap;">
+                                <span class="badge">${escapeHtml(item.toolName || item.catId)}</span>
+                                <span style="font-size:0.75rem; color:var(--text-muted);">${escapeHtml(item.createdAt || "")}</span>
+                            </div>
+                            <h3 style="font-size:0.98rem; font-weight:700; margin-top:0.35rem;">${escapeHtml(item.title)}</h3>
+                            <div class="saved-preview">${escapeHtml(item.content)}</div>
+                        </div>
+                        <div style="display:flex; gap:0.45rem; flex-wrap:wrap;">
+                            <button type="button" class="btn btn-secondary btn-sm" onclick="inspectSavedItem('${escapeHtml(item.id)}')">Inspect</button>
+                            <button type="button" class="btn btn-secondary btn-sm" onclick="reuseSavedPrompt('${escapeHtml(item.id)}')">Reuse Prompt</button>
+                            <button type="button" class="btn btn-secondary btn-sm" onclick="renameSavedItem('${escapeHtml(item.id)}')">Rename</button>
+                            <button type="button" class="btn btn-danger btn-sm btn-icon" aria-label="Delete saved item" onclick="deleteSavedItem('${escapeHtml(item.id)}')">
+                                <i data-lucide="trash-2"></i>
+                            </button>
+                        </div>
+                    </article>
+                `).join("");
+                hydrateIcons();
+            };
+
+            window.inspectSavedItem = function (id) {
+                const item = state.savedItems.find(x => String(x.id) === String(id));
+                if (!item) return;
+                openModal(
+                    item.title,
+                    `<p style="font-size:0.78rem; color:var(--text-muted); margin-bottom:0.65rem;">Tool: ${escapeHtml(item.toolName || item.catId)} · Saved: ${escapeHtml(item.createdAt || "")}</p>
+                    <div class="output-box" style="min-height:180px;">${escapeHtml(item.content)}</div>`
+                );
+            };
+
+            window.reuseSavedPrompt = function (id) {
+                const item = state.savedItems.find(x => String(x.id) === String(id));
+                if (!item || !validIds.has(item.catId)) return;
+                switchTab(item.catId);
+                const promptEl = document.getElementById(`${item.catId}-prompt`);
+                if (promptEl && item.prompt) {
+                    promptEl.value = item.prompt;
+                    promptEl.focus();
+                }
+                showToast(`Loaded prompt into ${item.toolName || item.catId}`);
+            };
+
+            window.renameSavedItem = function (id) {
+                const item = state.savedItems.find(x => String(x.id) === String(id));
+                if (!item) return;
+                openModal(
+                    "Rename Saved Project",
+                    `<div class="form-group">
+                        <label class="form-label" for="rename-input">Project Title</label>
+                        <input type="text" class="form-control" id="rename-input" value="${escapeHtml(item.title)}">
+                    </div>
+                    <div style="display:flex; gap:0.6rem; justify-content:flex-end;">
+                        <button type="button" class="btn btn-secondary btn-sm" onclick="closeModal()">Cancel</button>
+                        <button type="button" class="btn btn-primary btn-sm" id="confirm-rename-btn">Save Title</button>
+                    </div>`
+                );
+                document.getElementById("confirm-rename-btn")?.addEventListener("click", () => {
+                    const nextTitle = (document.getElementById("rename-input")?.value || "").trim();
+                    if (!nextTitle) return;
+                    item.title = nextTitle;
+                    writeJsonStorage(STORAGE_KEYS.saved, state.savedItems);
+                    renderSavedProjects();
+                    closeModal();
+                    showToast("Renamed saved project");
+                });
+            };
+
+            window.deleteSavedItem = function (id) {
+                state.savedItems = state.savedItems.filter(x => String(x.id) !== String(id));
+                writeJsonStorage(STORAGE_KEYS.saved, state.savedItems);
+                renderSavedProjects();
+                showToast("Deleted saved project");
+            };
+
+            window.promptClearSavedProjects = function () {
+                if (state.savedItems.length === 0) {
+                    showToast("Saved projects list is already empty");
+                    return;
+                }
+                openModal(
+                    "Clear All Saved Projects?",
+                    `<p style="color:var(--text-secondary); font-size:0.9rem; margin-bottom:1.1rem;">
+                        This permanently removes all ${state.savedItems.length} saved project(s) from this browser.
+                    </p>
+                    <div style="display:flex; gap:0.6rem; justify-content:flex-end;">
+                        <button type="button" class="btn btn-secondary btn-sm" onclick="closeModal()">Cancel</button>
+                        <button type="button" class="btn btn-danger btn-sm" id="confirm-clear-saved">Confirm Clear</button>
+                    </div>`
+                );
+                document.getElementById("confirm-clear-saved")?.addEventListener("click", () => {
+                    state.savedItems = [];
+                    writeJsonStorage(STORAGE_KEYS.saved, state.savedItems);
+                    renderSavedProjects();
+                    closeModal();
+                    showToast("Cleared saved projects");
+                });
+            };
+
+            window.clearAllData = function () {
+                openModal(
+                    "Reset All Local Workspace Data?",
+                    `<p style="color:var(--text-secondary); font-size:0.9rem; margin-bottom:1.1rem;">
+                        This clears saved projects, chat history, favourites, recent tools, and settings stored in your browser.
+                    </p>
+                    <div style="display:flex; gap:0.6rem; justify-content:flex-end;">
+                        <button type="button" class="btn btn-secondary btn-sm" onclick="closeModal()">Cancel</button>
+                        <button type="button" class="btn btn-danger btn-sm" id="confirm-reset-all">Clear Everything</button>
+                    </div>`
+                );
+                document.getElementById("confirm-reset-all")?.addEventListener("click", () => {
+                    Object.values(STORAGE_KEYS).forEach(k => {
+                        try { localStorage.removeItem(k); } catch (_e) {}
+                    });
+                    state.savedItems = [];
+                    state.chatHistory = [];
+                    state.recentTools = [];
+                    state.favorites = ["writeflow", "codepilot"];
+                    state.userName = "Operator";
+                    state.theme = "dark";
+                    applyTheme();
+                    syncUserNameUI();
+                    updateDashboardStats();
+                    renderSidebarLists();
+                    renderDashboardCatalog();
+                    renderLandingCategories();
+                    renderSavedProjects();
+                    renderChatMessages();
+                    closeModal();
+                    showToast("Local workspace data cleared");
+                });
+            };
+
+            // Unified Assistant
+            function ensureDefaultChat() {
+                if (state.chatHistory.length === 0) {
+                    state.chatHistory.push({
+                        id: "welcome-msg",
+                        role: "ai",
+                        text: "[Demo Assistant] Ask for a draft, code snippet, or workflow tip—or open any of the 13 specialized workspaces in the sidebar.",
+                        time: new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })
+                    });
+                    writeJsonStorage(STORAGE_KEYS.chat, state.chatHistory);
+                }
+            }
+
+            function renderChatMessages() {
+                ensureDefaultChat();
+                const box = document.getElementById("chat-messages-box");
+                if (!box) return;
+
+                box.innerHTML = state.chatHistory.map(m => `
+                    <div class="message-bubble ${m.role === "user" ? "message-user" : "message-ai"}">
+                        <div>${escapeHtml(m.text)}</div>
+                        <div class="message-meta">
+                            <span>${escapeHtml(m.time || "")}</span>
+                            ${m.role === "ai" ? `<button type="button" class="btn btn-secondary btn-sm" style="min-height:26px; padding:0.15rem 0.5rem; font-size:0.72rem;" onclick="copyChatReply('${escapeHtml(m.id)}')">Copy</button>` : ""}
+                        </div>
+                    </div>
+                `).join("");
+                box.scrollTop = box.scrollHeight;
+            }
+
+            window.copyChatReply = function (msgId) {
+                const msg = state.chatHistory.find(m => m.id === msgId);
+                if (!msg) return;
+                if (navigator.clipboard && navigator.clipboard.writeText) {
+                    navigator.clipboard.writeText(msg.text).then(() => showToast("Copied assistant reply"));
+                }
+            };
+
+            window.useAssistantPrompt = function (text) {
+                const input = document.getElementById("chat-input");
+                if (input) {
+                    input.value = text;
+                    input.focus();
+                }
+            };
+
+            function buildAssistantReply(query) {
+                const lower = query.toLowerCase();
+                if (lower.includes("code") || lower.includes("js") || lower.includes("debounce") || lower.includes("function")) {
+                    return `[Local Demo Reply]\nHere is a small debounce helper in JavaScript:\n\nfunction debounce(fn, delay = 250) {\n  let timer;\n  return (...args) => {\n    clearTimeout(timer);\n    timer = setTimeout(() => fn(...args), delay);\n  };\n}\n\nTip: For larger code tasks, open CodePilot AI in the sidebar.`;
+                }
+                if (lower.includes("launch") || lower.includes("checklist")) {
+                    return `[Local Demo Reply]\nQuick Launch Checklist:\n1. Verify core user flows and form validation on mobile & desktop.\n2. Confirm clear labels and honest demo/estimate disclosures.\n3. Test refresh persistence and empty states.\n\nTip: Open SiteForge AI or MeetMind AI for tailored templates.`;
+                }
+                return `[Local Demo Reply] Regarding "${query}":\nBreak the task into a clear goal, target audience or constraints, and a first draft you can refine. For specialized inputs, switch to the matching workspace among the 13 tools on the left.`;
+            }
+
+            window.sendChatMessage = function () {
+                const input = document.getElementById("chat-input");
+                if (!input) return;
+                const query = input.value.trim();
+                if (!query) {
+                    showToast("Type a message before sending");
+                    return;
+                }
+
+                const nowLabel = new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
+                state.chatHistory.push({
+                    id: `u-${Date.now()}`,
+                    role: "user",
+                    text: query,
+                    time: nowLabel
+                });
+                state.chatHistory.push({
+                    id: `a-${Date.now() + 1}`,
+                    role: "ai",
+                    text: buildAssistantReply(query),
+                    time: nowLabel
+                });
+
+                writeJsonStorage(STORAGE_KEYS.chat, state.chatHistory);
+                input.value = "";
+                renderChatMessages();
+            };
+
+            window.clearChat = function () {
+                state.chatHistory = [];
+                writeJsonStorage(STORAGE_KEYS.chat, state.chatHistory);
+                renderChatMessages();
+                showToast("Chat history cleared");
+            };
+
+            // Global Search (Tools + Saved Projects)
+            function closeSearchDropdown() {
+                document.getElementById("global-search-dropdown")?.classList.remove("open");
+            }
+
+            window.handleGlobalSearch = function (rawQuery) {
+                const drop = document.getElementById("global-search-dropdown");
+                if (!drop) return;
+                const q = (rawQuery || "").trim().toLowerCase();
+                if (!q) {
+                    drop.classList.remove("open");
+                    drop.innerHTML = "";
+                    return;
+                }
+
+                const matchedTools = CATEGORIES.filter(c =>
+                    c.name.toLowerCase().includes(q) || c.desc.toLowerCase().includes(q)
+                ).slice(0, 5);
+
+                const matchedSaved = state.savedItems.filter(s =>
+                    String(s.title || "").toLowerCase().includes(q) || String(s.content || "").toLowerCase().includes(q)
+                ).slice(0, 4);
+
+                let html = "";
+                matchedTools.forEach(t => {
+                    html += `<button type="button" class="search-result-item" onclick="switchTab('${t.id}')">
+                        <span><strong>${escapeHtml(t.name)}</strong> · <span style="color:var(--text-secondary);">${escapeHtml(t.desc)}</span></span>
+                        <span class="demo-tag">Tool</span>
+                    </button>`;
+                });
+
+                matchedSaved.forEach(s => {
+                    html += `<button type="button" class="search-result-item" onclick="switchTab('projects')">
+                        <span><strong>${escapeHtml(s.title)}</strong></span>
+                        <span class="demo-tag">Saved</span>
+                    </button>`;
+                });
+
+                if (!html) {
+                    html = `<div style="padding:0.75rem; font-size:0.82rem; color:var(--text-muted);">No matching tools or saved items for "${escapeHtml(rawQuery)}".</div>`;
+                }
+
+                drop.innerHTML = html;
+                drop.classList.add("open");
+            };
+
+            document.addEventListener("click", (e) => {
+                const searchBox = document.querySelector(".topbar-search");
+                if (searchBox && !searchBox.contains(e.target)) {
+                    closeSearchDropdown();
+                }
+            });
+
+            // Boot
+            document.addEventListener("DOMContentLoaded", () => {
+                const yrEl = document.getElementById("footer-year");
+                if (yrEl) yrEl.textContent = String(new Date().getFullYear());
+
+                applyTheme();
+                syncUserNameUI();
+                calculateROI();
+                renderLandingCategories();
+                renderSidebarLists();
+                renderDashboardCatalog();
+                renderToolWorkspaces();
+                renderSavedProjects();
+                renderChatMessages();
+                updateDashboardStats();
+                hydrateIcons();
+            });
+        })();
     </script>
 </body>
 </html>
