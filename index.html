@@ -52,25 +52,6 @@
             --transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
         }
 
-        [data-theme="light"] {
-            --bg-main: #F6F4FF;
-            --bg-sidebar: rgba(255, 255, 255, 0.86);
-            --bg-card: rgba(255, 255, 255, 0.9);
-            --bg-elevated: rgba(237, 233, 254, 0.95);
-            --text-primary: #120E24;
-            --text-secondary: #43386B;
-            --text-muted: #64588F;
-            --border-color: rgba(124, 58, 237, 0.22);
-            --border-hover: rgba(124, 58, 237, 0.6);
-            --accent-primary: #7C3AED;
-            --accent-secondary: #6D28D9;
-            --accent-cyan: #0891B2;
-            --accent-glow: rgba(124, 58, 237, 0.14);
-            --glass-highlight: rgba(255, 255, 255, 0.75);
-            --shadow-md: 0 6px 18px rgba(15, 23, 42, 0.06);
-            --shadow-lg: 0 14px 30px rgba(15, 23, 42, 0.1);
-        }
-
         *, *::before, *::after {
             margin: 0;
             padding: 0;
@@ -212,10 +193,6 @@
             background: rgba(239, 68, 68, 0.14);
             color: #FCA5A5;
             border: 1px solid rgba(239, 68, 68, 0.35);
-        }
-
-        [data-theme="light"] .btn-danger {
-            color: #B91C1C;
         }
 
         .btn-sm {
@@ -1104,7 +1081,7 @@
             </nav>
             <div style="display: flex; gap: 0.6rem; align-items: center; flex-wrap: wrap;">
                 <span class="demo-tag">Demo Suite · 13 Tools</span>
-                <button type="button" class="btn btn-secondary btn-icon" onclick="toggleTheme()" aria-label="Toggle color theme">
+                <button type="button" class="btn btn-secondary btn-icon"  aria-label="Toggle color theme">
                     <i data-lucide="sun" class="theme-icon"></i>
                 </button>
                 <button type="button" class="btn btn-primary" onclick="launchApp('overview')">Launch Workspace</button>
@@ -1721,7 +1698,6 @@ export function chunkItems&lt;T&gt;(items: T[], size = 10): T[][] {
             const rawChat = readJsonStorage(STORAGE_KEYS.chat, []);
 
             let state = {
-                theme: localStorage.getItem(STORAGE_KEYS.theme) === "light" ? "light" : "dark",
                 userName: (localStorage.getItem(STORAGE_KEYS.userName) || "Operator").trim() || "Operator",
                 savedItems: Array.isArray(rawSaved) ? rawSaved.filter(x => x && typeof x.content === "string") : [],
                 favorites: Array.isArray(rawFavs) ? rawFavs.filter(id => validIds.has(id)) : ["writeflow", "codepilot"],
@@ -1746,21 +1722,18 @@ export function chunkItems&lt;T&gt;(items: T[], size = 10): T[][] {
             // Theme & User Profile
             function applyTheme() {
                 document.documentElement.setAttribute("data-theme", state.theme);
-                const sel = document.getElementById("setting-theme-select");
-                if (sel) sel.value = state.theme;
-                document.querySelectorAll(".theme-icon").forEach(ic => {
-                    ic.setAttribute("data-lucide", state.theme === "dark" ? "sun" : "moon");
-                });
-                hydrateIcons();
+            function applyTheme() {
+    document.documentElement.setAttribute("data-theme", "dark");
+    try {
+        localStorage.setItem(STORAGE_KEYS.theme, "dark");
+    } catch (_e) {
+        // Ignore storage write errors
+    }
+    hydrateIcons();
+}
             }
 
-            window.toggleTheme = function () {
-                state.theme = state.theme === "dark" ? "light" : "dark";
-                try { localStorage.setItem(STORAGE_KEYS.theme, state.theme); } catch (_e) {}
-                applyTheme();
-                showToast(`Switched to ${state.theme} mode`);
-            };
-
+            
             window.setTheme = function (mode) {
                 if (mode !== "dark" && mode !== "light") return;
                 state.theme = mode;
